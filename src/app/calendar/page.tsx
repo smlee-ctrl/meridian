@@ -85,7 +85,7 @@ export default function CalendarSettings() {
         <div className="flex w-full flex-col items-start gap-[10px] px-[16px] pt-[16px]">
           <button
             type="button"
-            onClick={() => router.push("/you")}
+            onClick={() => router.push("/you", { transitionTypes: ["nav-back"] })}
             className="flex h-[56px] w-full items-center justify-center rounded-[28px] bg-text px-[22px] text-[16px] font-semibold leading-[20px] text-on-light hover:opacity-90"
           >
             Save

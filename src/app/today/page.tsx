@@ -53,7 +53,7 @@ export default function Today() {
               </p>
               <h1 className="font-serif text-[28px] leading-[34px] text-text">Good morning, Min</h1>
             </div>
-            <Link
+            <Link transitionTypes={["nav-forward"]}
               href="/you"
               aria-label="Profile"
               className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon hover:bg-white/10"
@@ -94,19 +94,19 @@ export default function Today() {
               <p className="whitespace-nowrap text-[12px] font-medium leading-[16px] tracking-[1.68px] text-dim">
                 READINESS · THU 3 DEC
               </p>
-              <Link href="/today/readiness" aria-label="About readiness">
+              <Link transitionTypes={["nav-forward"]} href="/today/readiness" aria-label="About readiness">
                 <img src="/figma/icon-info.svg" alt="" width={20} height={20} />
               </Link>
             </div>
 
             <div className="flex h-[168px] w-full items-start justify-center pt-[4px]">
               <div className="flex items-center gap-[7px]">
-                <Link href="/today/sleep" aria-label="Previous: Sleep">
+                <Link transitionTypes={["nav-forward"]} href="/today/sleep" aria-label="Previous: Sleep">
                   <img src="/figma/icon-back-16.svg" alt="" width={16} height={16} />
                 </Link>
                 <div className="flex items-center">
                   {/* Sleep ring */}
-                  <Link href="/today/sleep" className="relative size-[76px] shrink-0" aria-label="Sleep 85%">
+                  <Link transitionTypes={["nav-forward"]} href="/today/sleep" className="relative size-[76px] shrink-0" aria-label="Sleep 85%">
                     <img src="/figma/ring-today-sleep.svg" alt="" width={81.92} height={81.92} className="absolute left-[-2.96px] top-[-2.96px] max-w-none" />
                     <span className="absolute left-[24px] top-[22px] flex h-[31px] items-center gap-px">
                       <span className="font-serif text-[22px] leading-[28px] text-text">85</span>
@@ -114,7 +114,7 @@ export default function Today() {
                     </span>
                   </Link>
                   {/* Readiness ring */}
-                  <Link href="/today/readiness" className="relative flex h-[150px] w-[151px] shrink-0 items-start px-[41px] py-[43px]" aria-label="Readiness 72%">
+                  <Link transitionTypes={["nav-forward"]} href="/today/readiness" className="relative flex h-[150px] w-[151px] shrink-0 items-start px-[41px] py-[43px]" aria-label="Readiness 72%">
                     <img src="/figma/ring-today-readiness.svg" alt="" width={153.835} height={154.96} className="absolute left-[-1.85px] top-[-2.98px] max-w-none" />
                     <span className="relative flex h-[68px] w-full items-start gap-px">
                       <span className="w-[52px] text-center font-serif text-[60px] leading-[64px] tracking-[-1.2px] text-text">72</span>
@@ -122,7 +122,7 @@ export default function Today() {
                     </span>
                   </Link>
                   {/* HRV / resting HR ring */}
-                  <Link href="/today/heart" className="relative h-[76px] w-[83px] shrink-0" aria-label="Resting heart rate 54 bpm">
+                  <Link transitionTypes={["nav-forward"]} href="/today/heart" className="relative h-[76px] w-[83px] shrink-0" aria-label="Resting heart rate 54 bpm">
                     <img src="/figma/ring-today-hrv.svg" alt="" width={85.6837} height={88.36} className="absolute left-0 top-[-9.68px] max-w-none" />
                     <span className="absolute left-[23px] top-[19px] flex h-[33px] items-center gap-px">
                       <span className="font-serif text-[22px] leading-[28px] text-text">54</span>
@@ -130,7 +130,7 @@ export default function Today() {
                     </span>
                   </Link>
                 </div>
-                <Link href="/today/heart" aria-label="Next: Heart rate">
+                <Link transitionTypes={["nav-forward"]} href="/today/heart" aria-label="Next: Heart rate">
                   <img src="/figma/icon-chev-16.svg" alt="" width={16} height={16} />
                 </Link>
               </div>
@@ -170,13 +170,13 @@ export default function Today() {
           {/* Section label */}
           <div className="flex w-full items-end justify-between whitespace-nowrap px-[20px] pb-[10px] pt-[28px]">
             <p className="text-[12px] font-medium leading-[16px] tracking-[1.68px] text-muted">TODAY&apos;S SESSION</p>
-            <Link href="/plan" className="text-[13px] leading-[18px] text-platinum hover:text-text">
+            <Link transitionTypes={["tab-forward"]} href="/plan" className="text-[13px] leading-[18px] text-platinum hover:text-text">
               Week ›
             </Link>
           </div>
 
           {/* Session card */}
-          <Link
+          <Link transitionTypes={["nav-forward"]}
             href="/session"
             className={`flex w-[calc(100%-32px)] flex-col items-start gap-[16px] overflow-clip rounded-[24px] p-[20px] ${cardBorder} ${cardGradient} transition-colors hover:border-line-strong`}
           >
@@ -201,13 +201,13 @@ export default function Today() {
 
         {/* Actions */}
         <div className="flex w-full items-start gap-[10px] px-[16px]">
-          <Link
+          <Link transitionTypes={["sheet-up"]}
             href="/ask"
             className="flex h-[56px] min-w-px flex-1 items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] font-semibold leading-[20px] text-text hover:bg-white/15"
           >
             Adapt
           </Link>
-          <Link
+          <Link transitionTypes={["nav-forward"]}
             href="/session"
             className="flex h-[56px] min-w-px flex-1 items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] font-semibold leading-[20px] text-on-light hover:opacity-90"
           >
@@ -250,7 +250,7 @@ export default function Today() {
                 <button type="button" onClick={() => setWorkout("confirmed")} className="flex h-[44px] items-center justify-center rounded-[22px] bg-text px-[16px] text-[14px] font-semibold leading-[18px] text-on-light hover:opacity-90">
                   Confirm
                 </button>
-                <Link href="/session" className="flex h-[44px] items-center justify-center rounded-[22px] bg-[rgba(255,255,255,0.09)] px-[16px] text-[14px] font-semibold leading-[18px] text-text hover:bg-white/15">
+                <Link transitionTypes={["nav-forward"]} href="/session" className="flex h-[44px] items-center justify-center rounded-[22px] bg-[rgba(255,255,255,0.09)] px-[16px] text-[14px] font-semibold leading-[18px] text-text hover:bg-white/15">
                   Edit
                 </Link>
                 <button type="button" onClick={() => setWorkout("dismissed")} className="flex h-[44px] items-center justify-center rounded-[22px] px-[16px] text-[14px] font-semibold leading-[18px] text-platinum hover:text-text">
@@ -294,7 +294,7 @@ export default function Today() {
       </div>
 
       {/* Sync status */}
-      <Link href="/devices" className="relative flex h-[28px] items-center gap-[6px] hover:opacity-80">
+      <Link transitionTypes={["nav-forward"]} href="/devices" className="relative flex h-[28px] items-center gap-[6px] hover:opacity-80">
         <img src="/figma/icon-oura.svg" alt="" width={24} height={24} />
         <span className="whitespace-pre text-[12px] leading-[16px] text-dim">{"Oura · 06:21  ·"}</span>
         <img src="/figma/icon-watch.svg" alt="" width={14} height={14} />

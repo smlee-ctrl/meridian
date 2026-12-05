@@ -171,7 +171,7 @@ export default function Session() {
             >
               {done ? "Logged ✓" : "Log as done"}
             </button>
-            <Link
+            <Link transitionTypes={["sheet-up"]}
               href="/ask"
               className="flex h-[56px] min-w-px flex-1 items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] font-semibold leading-[20px] text-text hover:bg-white/15"
             >

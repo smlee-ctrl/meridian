@@ -27,7 +27,7 @@ export default function SignIn() {
         <PrimaryButton href="/today">
           <span className="whitespace-pre">{"  Continue with Apple"}</span>
         </PrimaryButton>
-        <Link
+        <Link transitionTypes={["nav-forward"]}
           href="/today"
           className="flex h-[56px] w-full items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] font-semibold leading-[20px] text-text transition-colors hover:bg-white/15"
         >

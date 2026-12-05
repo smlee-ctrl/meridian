@@ -54,3 +54,146 @@ body {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+/* ───────────── Screen & tab transitions (View Transitions API) ───────────── */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Clicks pass through to the live page while a transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Root snapshot never animates: every screen has its own transition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-slide-from {
+  from { translate: var(--vt-from, 0) var(--vt-from-y, 0); }
+}
+@keyframes vt-slide-to {
+  to { translate: var(--vt-to, 0) var(--vt-to-y, 0); }
+}
+@keyframes vt-dim {
+  to { opacity: 0.4; scale: 0.97; }
+}
+@keyframes vt-undim {
+  from { opacity: 0.4; scale: 0.97; }
+}
+
+/* Untyped navigation: quick crossfade. */
+::view-transition-new(.fade-in) {
+  animation: 220ms ease-out 60ms both vt-fade-in;
+}
+::view-transition-old(.fade-out) {
+  animation: 140ms ease-in both vt-fade-out;
+}
+
+/* Push into a detail screen: new slides in from the right, old drifts left. */
+::view-transition-new(.nav-forward-in) {
+  --vt-from: 64px;
+  animation: 380ms var(--ease-out) both vt-slide-from, 220ms ease-out 80ms both vt-fade-in;
+}
+::view-transition-old(.nav-forward-out) {
+  --vt-to: -48px;
+  animation: 380ms var(--ease-out) both vt-slide-to, 160ms ease-in both vt-fade-out;
+}
+
+/* Pop back out: mirrored. */
+::view-transition-new(.nav-back-in) {
+  --vt-from: -48px;
+  animation: 380ms var(--ease-out) both vt-slide-from, 220ms ease-out 80ms both vt-fade-in;
+}
+::view-transition-old(.nav-back-out) {
+  --vt-to: 64px;
+  animation: 380ms var(--ease-out) both vt-slide-to, 160ms ease-in both vt-fade-out;
+}
+
+/* Tab switch: shorter slide in the direction of the tapped tab. */
+::view-transition-new(.tab-forward-in) {
+  --vt-from: 28px;
+  animation: 320ms var(--ease-out) both vt-slide-from, 200ms ease-out 60ms both vt-fade-in;
+}
+::view-transition-old(.tab-forward-out) {
+  --vt-to: -28px;
+  animation: 320ms var(--ease-out) both vt-slide-to, 140ms ease-in both vt-fade-out;
+}
+::view-transition-new(.tab-back-in) {
+  --vt-from: -28px;
+  animation: 320ms var(--ease-out) both vt-slide-from, 200ms ease-out 60ms both vt-fade-in;
+}
+::view-transition-old(.tab-back-out) {
+  --vt-to: 28px;
+  animation: 320ms var(--ease-out) both vt-slide-to, 140ms ease-in both vt-fade-out;
+}
+
+/* Sheet up: new screen rises over the old one, which dims back. */
+/* Sheets sit above everything, including the anchored tab bar. */
+::view-transition-group(.sheet-up-in),
+::view-transition-group(.sheet-down-out) {
+  z-index: 60;
+}
+::view-transition-new(.sheet-up-in) {
+  --vt-from-y: 100%;
+  animation: 460ms var(--ease-out) both vt-slide-from;
+}
+::view-transition-old(.sheet-up-out) {
+  animation: 460ms var(--ease-out) both vt-dim;
+}
+/* Sheet down: old screen drops away, revealing the one underneath. */
+::view-transition-old(.sheet-down-out) {
+  --vt-to-y: 100%;
+  animation: 360ms var(--ease-in-out) both vt-slide-to;
+}
+::view-transition-new(.sheet-down-in) {
+  animation: 360ms var(--ease-out) both vt-undim;
+}
+
+/* Tab bar stays anchored while screens move underneath it… */
+::view-transition-group(tab-bar) {
+  z-index: 50;
+  animation: none;
+}
+::view-transition-old(tab-bar) {
+  display: none;
+}
+::view-transition-new(tab-bar) {
+  animation: none;
+}
+/* …but slides away / back when moving to a screen without one. */
+::view-transition-old(tab-bar):only-child {
+  display: block;
+  --vt-to-y: 110%;
+  animation: 280ms var(--ease-in-out) both vt-slide-to;
+}
+::view-transition-new(tab-bar):only-child {
+  --vt-from-y: 110%;
+  animation: 380ms var(--ease-out) 80ms both vt-slide-from;
+}
+
+/* Active tab highlight glides between tabs. */
+::view-transition-group(.tab-indicator) {
+  z-index: 51;
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

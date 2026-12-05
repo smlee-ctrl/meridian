@@ -45,7 +45,7 @@ export default function Insights() {
             <p className="text-[12px] font-medium leading-[16px] tracking-[1.68px] text-muted">ANALYTICS</p>
             <h1 className="font-serif text-[34px] leading-[40px] tracking-[-0.17px] text-text">Insights</h1>
           </div>
-          <Link href="/you" aria-label="Profile" className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon hover:bg-white/10">
+          <Link transitionTypes={["nav-forward"]} href="/you" aria-label="Profile" className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon hover:bg-white/10">
             <img src="/figma/icon-user.svg" alt="" width={20} height={20} />
           </Link>
         </div>
@@ -54,7 +54,7 @@ export default function Insights() {
       <nav aria-label="Metric" className="no-scrollbar relative flex w-full items-start gap-[8px] overflow-x-auto px-[16px] pt-[14px]">
         {chips.map((c) =>
           c.href ? (
-            <Link key={c.label} href={c.href} className="flex h-[36px] shrink-0 items-center rounded-[16px] border border-line-strong px-[14px] text-[13px] leading-[18px] text-muted hover:bg-white/5">
+            <Link transitionTypes={["nav-forward"]} key={c.label} href={c.href} className="flex h-[36px] shrink-0 items-center rounded-[16px] border border-line-strong px-[14px] text-[13px] leading-[18px] text-muted hover:bg-white/5">
               {c.label}
             </Link>
           ) : (
@@ -105,7 +105,7 @@ export default function Insights() {
         {correlations.map((c) => {
           const t = tagStyles[c.tone];
           return (
-            <Link key={c.cause} href="/ask" className="flex w-[calc(100%-32px)] flex-col items-start gap-[12px] rounded-[24px] border border-line bg-gradient-to-b from-[#18181d] to-[#141418] p-[20px] hover:border-line-strong">
+            <Link transitionTypes={["sheet-up"]} key={c.cause} href="/ask" className="flex w-[calc(100%-32px)] flex-col items-start gap-[12px] rounded-[24px] border border-line bg-gradient-to-b from-[#18181d] to-[#141418] p-[20px] hover:border-line-strong">
               <div className="flex w-full items-center gap-[8px]">
                 <p className="min-w-px flex-1 whitespace-pre-wrap text-[15px] font-medium leading-[21px] text-text">
                   {c.cause}

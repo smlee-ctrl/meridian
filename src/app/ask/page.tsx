@@ -54,7 +54,7 @@ export default function AskMeridian() {
     <Screen className="gap-[8px] pb-[180px]">
       <div className="sticky top-0 z-10 w-full bg-bg">
         <TopInset />
-        <NavHeader title="Ask Meridian" backHref="/today" />
+        <NavHeader title="Ask Meridian" backHref="/today" backTransition={["sheet-down"]} />
       </div>
 
       <div className="flex w-full flex-col items-start gap-[12px] px-[16px]">

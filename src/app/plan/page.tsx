@@ -66,7 +66,7 @@ function SessionCard({ d }: { d: Day }) {
     <div className={`relative flex min-w-px flex-1 flex-col items-start gap-[10px] rounded-[20px] px-[16px] py-[14px] ${variantCls[d.variant]}`}>
       <div className="flex w-full items-center gap-[12px]">
         {d.href ? (
-          <Link href={d.href} className="min-w-px flex-1 hover:opacity-90">
+          <Link transitionTypes={d.href === "/plan/strength" ? ["sheet-up"] : ["nav-forward"]} href={d.href} className="min-w-px flex-1 hover:opacity-90">
             {body}
           </Link>
         ) : (
@@ -87,14 +87,14 @@ function SessionCard({ d }: { d: Day }) {
       {menu && (
         <div className="absolute right-[12px] top-[52px] z-10 flex min-w-[180px] flex-col overflow-clip rounded-[16px] border border-line-strong bg-surface-1 py-[6px] shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
           {d.href && (
-            <Link href={d.href} className="px-[14px] py-[10px] text-[14px] leading-[18px] text-text hover:bg-white/5">
+            <Link transitionTypes={d.href === "/plan/strength" ? ["sheet-up"] : ["nav-forward"]} href={d.href} className="px-[14px] py-[10px] text-[14px] leading-[18px] text-text hover:bg-white/5">
               Open session
             </Link>
           )}
-          <Link href="/ask" className="px-[14px] py-[10px] text-[14px] leading-[18px] text-text hover:bg-white/5">
+          <Link transitionTypes={["sheet-up"]} href="/ask" className="px-[14px] py-[10px] text-[14px] leading-[18px] text-text hover:bg-white/5">
             Ask Meridian to adapt
           </Link>
-          <Link href="/calendar" className="px-[14px] py-[10px] text-[14px] leading-[18px] text-text hover:bg-white/5">
+          <Link transitionTypes={["nav-forward"]} href="/calendar" className="px-[14px] py-[10px] text-[14px] leading-[18px] text-text hover:bg-white/5">
             Add to calendar
           </Link>
         </div>
@@ -122,7 +122,7 @@ export default function WeeklyPlan() {
             <p className="text-[12px] font-medium leading-[16px] tracking-[1.68px] text-muted">WEEK 49 · 30 NOV – 6 DEC</p>
             <h1 className="font-serif text-[34px] leading-[40px] tracking-[-0.17px] text-text">This week</h1>
           </div>
-          <Link href="/you" aria-label="Profile" className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon hover:bg-white/10">
+          <Link transitionTypes={["nav-forward"]} href="/you" aria-label="Profile" className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon hover:bg-white/10">
             <img src="/figma/icon-user.svg" alt="" width={20} height={20} />
           </Link>
         </div>

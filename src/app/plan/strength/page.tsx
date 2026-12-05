@@ -53,7 +53,7 @@ export default function StrengthWorkout() {
       <TopInset />
       {/* Top bar */}
       <div className="flex w-full items-center justify-between px-[16px] pb-[8px] pt-[6px]">
-        <Link href="/plan" aria-label="Close workout" className="flex size-[40px] shrink-0 items-center justify-center rounded-[20px] bg-[#1f1f24] hover:bg-[#2a2a31]">
+        <Link transitionTypes={["sheet-down"]} href="/plan" aria-label="Close workout" className="flex size-[40px] shrink-0 items-center justify-center rounded-[20px] bg-[#1f1f24] hover:bg-[#2a2a31]">
           <img src="/figma/icon-chev-down.svg" alt="" width={20} height={20} />
         </Link>
         <div className="flex flex-col items-center gap-[2px] text-center">
@@ -136,7 +136,7 @@ export default function StrengthWorkout() {
               <span className="w-full text-[15px] font-semibold leading-[20px]">Suggesting exercise…</span>
               <span className="w-full text-[13px] leading-[18px] opacity-75">Something that works glutes and quads</span>
             </button>
-            <Link href="/ask" aria-label="Edit request" className="flex size-[36px] shrink-0 items-center justify-center rounded-[18px] bg-[rgba(255,255,255,0.18)] hover:bg-[rgba(255,255,255,0.28)]">
+            <Link transitionTypes={["sheet-up"]} href="/ask" aria-label="Edit request" className="flex size-[36px] shrink-0 items-center justify-center rounded-[18px] bg-[rgba(255,255,255,0.18)] hover:bg-[rgba(255,255,255,0.28)]">
               <img src="/figma/icon-edit.svg" alt="" width={16} height={16} />
             </Link>
           </div>

@@ -50,7 +50,7 @@ function ListRow({
   );
   const cls = `flex h-[60px] w-full items-center gap-[14px] px-[16px] py-[14px] ${divider ? "border-t border-line" : ""}`;
   return href ? (
-    <Link href={href} className={`${cls} transition-colors hover:bg-white/[0.03]`}>
+    <Link transitionTypes={["nav-forward"]} href={href} className={`${cls} transition-colors hover:bg-white/[0.03]`}>
       {inner}
     </Link>
   ) : (

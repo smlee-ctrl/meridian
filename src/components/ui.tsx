@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { NavType } from "@/components/screen-transition";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -34,19 +35,21 @@ export function IconButton({
   label,
   onClick,
   href,
+  transitionTypes,
 }: {
   icon: string;
   label: string;
   onClick?: () => void;
   href?: string;
+  transitionTypes?: NavType[];
 }) {
   const cls =
-    "flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon transition-colors hover:bg-white/10 active:bg-white/15";
+    "flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon transition-[background-color,scale] duration-150 ease-out hover:bg-white/10 active:scale-[0.92] active:bg-white/15";
   // eslint-disable-next-line @next/next/no-img-element
   const img = <img alt="" src={icon} width={20} height={20} />;
   if (href)
     return (
-      <Link href={href} aria-label={label} className={cls}>
+      <Link href={href} transitionTypes={transitionTypes} aria-label={label} className={cls}>
         {img}
       </Link>
     );
@@ -57,13 +60,14 @@ export function IconButton({
   );
 }
 
-export function BackButton({ href }: { href?: string }) {
+export function BackButton({ href, transitionTypes = ["nav-back"] }: { href?: string; transitionTypes?: NavType[] }) {
   const router = useRouter();
   return (
     <IconButton
       icon="/figma/icon-back.svg"
       label="Back"
       href={href}
+      transitionTypes={transitionTypes}
       onClick={href ? undefined : () => router.back()}
     />
   );
@@ -73,15 +77,17 @@ export function BackButton({ href }: { href?: string }) {
 export function NavHeader({
   title,
   backHref,
+  backTransition,
   action,
 }: {
   title: string;
   backHref?: string;
+  backTransition?: NavType[];
   action?: ReactNode;
 }) {
   return (
     <div className="flex h-[62px] w-full shrink-0 items-center gap-[12px] px-[16px] pt-[6px]">
-      <BackButton href={backHref} />
+      <BackButton href={backHref} transitionTypes={backTransition} />
       <p className="min-w-px flex-1 text-center text-[16px] font-semibold leading-[20px] text-text">
         {title}
       </p>
@@ -96,17 +102,19 @@ export function PrimaryButton({
   onClick,
   type = "button",
   className = "",
+  transitionTypes = ["nav-forward"],
 }: {
   children: ReactNode;
   href?: string;
+  transitionTypes?: NavType[];
   onClick?: () => void;
   type?: "button" | "submit";
   className?: string;
 }) {
-  const cls = `flex h-[56px] w-full shrink-0 items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] font-semibold leading-[20px] text-on-light transition-opacity hover:opacity-90 active:opacity-80 ${className}`;
+  const cls = `flex h-[56px] w-full shrink-0 items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] font-semibold leading-[20px] text-on-light transition-[opacity,scale] duration-150 ease-out hover:opacity-90 active:scale-[0.98] active:opacity-80 ${className}`;
   if (href)
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} transitionTypes={transitionTypes} className={cls}>
         {children}
       </Link>
     );
