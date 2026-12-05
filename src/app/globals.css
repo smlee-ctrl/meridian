@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+/* Meridian design tokens (from Figma variables) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --m-bg: #0b0b0d;
+  --m-surface-1: #16161a;
+  --m-surface-2: #1d1d22;
+  --m-text: #f4f4f6;
+  --m-muted: #a3a3ad;
+  --m-dim: #70707a;
+  --m-platinum: #d8d8de;
+  --m-on-light: #0b0b0d;
+  --m-line: rgba(255, 255, 255, 0.07);
+  --m-line-strong: rgba(255, 255, 255, 0.12);
+  --m-fill-icon: rgba(255, 255, 255, 0.07);
+  --m-chip: rgba(255, 255, 255, 0.06);
+  --m-blue: #263ae0;
+  --m-periwinkle: #8b93ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--m-bg);
+  --color-surface-1: var(--m-surface-1);
+  --color-surface-2: var(--m-surface-2);
+  --color-text: var(--m-text);
+  --color-muted: var(--m-muted);
+  --color-dim: var(--m-dim);
+  --color-platinum: var(--m-platinum);
+  --color-on-light: var(--m-on-light);
+  --color-line: var(--m-line);
+  --color-line-strong: var(--m-line-strong);
+  --color-fill-icon: var(--m-fill-icon);
+  --color-chip: var(--m-chip);
+  --color-blue: var(--m-blue);
+  --color-periwinkle: var(--m-periwinkle);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--m-bg);
+  color: var(--m-text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
 }

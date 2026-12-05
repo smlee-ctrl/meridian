@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="214.206" height="218.4" viewBox="0 0 214.206 218.4" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Arc ring">
+<path id="Track" d="M194.1 109.2C194.1 158.409 154.209 198.3 105 198.3C55.7914 198.3 15.9 158.409 15.9 109.2C15.9 59.9914 55.7914 20.1 105 20.1C154.209 20.1 194.1 59.9914 194.1 109.2Z" stroke-width="15" stroke="white" stroke-opacity="0.08"/>
+<g id="Arc" filter="url(#filter0_d_0_13)">
+<path d="M105 20.1C119.061 20.099 132.923 23.426 145.453 29.8091C157.982 36.1922 168.822 45.45 177.088 56.8257C185.353 68.2013 190.809 81.3717 193.009 95.2599C195.209 109.148 194.091 123.36 189.746 136.733C185.4 150.106 177.952 162.261 168.009 172.204C158.066 182.147 145.91 189.595 132.537 193.94C119.164 198.285 104.952 199.403 91.0638 197.202C77.1756 195.002 64.0054 189.546 52.63 181.28" stroke-width="15" stroke-linecap="round" stroke="#E8C37A"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_13" x="32.5295" y="0" width="181.677" height="218.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="6.3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.909804 0 0 0 0 0.764706 0 0 0 0 0.478431 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_13"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_13" result="shape"/>
+</filter>
+</defs>
+</svg>
