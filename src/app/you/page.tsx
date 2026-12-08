@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TabBar } from "@/components/tab-bar";
-import { TopInset } from "@/components/ui";
+import { NavHeader } from "@/components/ui";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -15,12 +15,12 @@ function SectionLabel({ children }: { children: ReactNode }) {
 
 function ListCard({ children }: { children: ReactNode }) {
   return (
-    <div className="flex w-[calc(100%-32px)] flex-col items-start overflow-clip rounded-[24px] border-[0.5px] border-line bg-surface-1">{children}</div>
+    <div className="flex w-[calc(100%-32px)] flex-col items-start overflow-clip rounded-[26px] bg-surface-1">{children}</div>
   );
 }
 
 function Tile({ children }: { children: ReactNode }) {
-  return <div className="flex size-[36px] shrink-0 items-center justify-center overflow-clip rounded-[12px] bg-[#1f1f24]">{children}</div>;
+  return <div className="flex size-[36px] shrink-0 items-center justify-center overflow-clip rounded-[12px] bg-[#2c2c2e]">{children}</div>;
 }
 
 function ListRow({
@@ -42,8 +42,8 @@ function ListRow({
     <>
       <Tile>{icon}</Tile>
       <div className="flex min-w-px flex-1 flex-col items-start gap-px text-left">
-        <p className="w-full text-[16px] leading-[22px] font-medium text-text">{title}</p>
-        <p className="w-full text-[13px] leading-[18px] text-muted">{sub}</p>
+        <p className="w-full text-[17px] leading-[22px] font-medium text-text">{title}</p>
+        <p className="w-full text-[15px] leading-[20px] text-muted">{sub}</p>
       </div>
       {trailing ?? <img src="/figma/icon-chev-20.svg" alt="" width={20} height={20} />}
     </>
@@ -70,31 +70,27 @@ export default function You() {
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[16px] pb-[120px]">
       <div className="relative flex w-full flex-col items-start gap-[16px]">
         <div className="flex w-full flex-col items-center">
-          <TopInset />
-          <div className="flex w-full items-start px-[16px] pt-[10px]">
-            <div className="flex flex-col items-start gap-[4px] whitespace-nowrap">
-              <h1 className="font-display text-[34px] leading-[40px] text-text">You</h1>
-            </div>
-          </div>
+          <NavHeader title="" backHref="/today" />
+          <h1 className="w-full px-[16px] font-display text-[34px] leading-[41px] text-text">You</h1>
         </div>
 
         <div className="flex w-full flex-col items-center">
-          <div className="flex w-[calc(100%-32px)] flex-col items-start gap-[16px] overflow-clip rounded-[24px] border-[0.5px] border-line bg-surface-1 p-[20px]">
+          <div className="flex w-[calc(100%-32px)] flex-col items-start gap-[16px] overflow-clip rounded-[26px] bg-surface-1 p-[20px]">
             <div className="flex w-full items-center gap-[12px]">
               <div
                 className="flex size-[56px] shrink-0 items-center justify-center rounded-[28px] bg-surface-2"
                 
               >
-                <span className="font-display text-[22px] leading-[28px] text-text">M</span>
+                <span className="font-display text-[17px] leading-[22px] text-text">M</span>
               </div>
               <div className="flex min-w-px flex-1 flex-col items-start">
-                <p className="w-full font-display text-[22px] leading-[28px] text-text">Min</p>
-                <p className="w-full text-[13px] leading-[18px] text-muted">Meridian membership</p>
+                <p className="w-full font-display text-[17px] leading-[22px] text-text">Min</p>
+                <p className="w-full text-[15px] leading-[20px] text-muted">Meridian membership</p>
               </div>
             </div>
             <div className="h-[0.5px] w-full bg-line" />
             <div className="flex w-full items-center">
-              <p className="min-w-px flex-1 text-[13px] leading-[18px] text-muted">Renews 3 Mar 2027</p>
+              <p className="min-w-px flex-1 text-[15px] leading-[20px] text-muted">Renews 3 Mar 2027</p>
               <span className="whitespace-nowrap text-[13px] leading-[18px] font-medium text-good">Active</span>
             </div>
           </div>
@@ -139,7 +135,7 @@ export default function You() {
               title="Google Calendar"
               sub="Not connected"
               trailing={
-                <span className="w-[92px] shrink-0 rounded-[14px] bg-white px-[12px] py-[6px] text-center text-[13px] leading-[18px] font-semibold text-[#0b0b0d]">
+                <span className="w-[92px] shrink-0 rounded-full bg-blue px-[12px] py-[6px] text-center text-[13px] leading-[18px] font-semibold text-[#000000]">
                   Connect
                 </span>
               }

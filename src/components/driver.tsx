@@ -25,10 +25,10 @@ export function DriverRow({
     <div className={`flex w-full flex-col items-start gap-[10px] py-[12px] ${last ? "" : "border-b-[0.5px] border-line"}`}>
       <div className="flex w-full items-center justify-between whitespace-nowrap">
         <div className="flex flex-col items-start gap-[2px]">
-          <p className="text-[16px] leading-[22px] font-medium text-text">{label}</p>
+          <p className="text-[17px] leading-[22px] font-medium text-text">{label}</p>
           <p className="text-[13px] leading-[18px] text-dim">{sub}</p>
         </div>
-        <p className="text-[16px] leading-[22px] font-semibold" style={{ color }}>
+        <p className="text-[17px] leading-[22px] font-semibold" style={{ color }}>
           {points}
         </p>
       </div>

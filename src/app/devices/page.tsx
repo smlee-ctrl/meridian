@@ -1,14 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { SymbolIcon } from "@/components/symbol";
 import type { ReactNode } from "react";
 import { TabBar } from "@/components/tab-bar";
-import { NavHeader, TopInset } from "@/components/ui";
+import { NavHeader } from "@/components/ui";
 
 /* eslint-disable @next/next/no-img-element */
 
 const cardCls =
-  "flex w-[calc(100%-32px)] flex-col items-start gap-[14px] overflow-clip rounded-[24px] border-[0.5px] border-line bg-surface-1 p-[20px]";
+  "flex w-[calc(100%-32px)] flex-col items-start gap-[14px] overflow-clip rounded-[26px] bg-surface-1 p-[20px]";
 
 function SectionIntro({ label }: { label: string }) {
   return (
@@ -30,15 +32,15 @@ function Tag({ children }: { children: ReactNode }) {
 
 function IconTile({ children }: { children: ReactNode }) {
   return (
-    <div className="flex size-[52px] shrink-0 items-center justify-center overflow-clip rounded-[18px] bg-[#1f1f24]">{children}</div>
+    <div className="flex size-[52px] shrink-0 items-center justify-center overflow-clip rounded-[18px] bg-[#2c2c2e]">{children}</div>
   );
 }
 
 function RowText({ title, sub }: { title: string; sub: string }) {
   return (
     <div className="flex min-w-px flex-1 flex-col items-start gap-[2px]">
-      <p className="w-full text-[16px] leading-[22px] font-semibold text-text">{title}</p>
-      <p className="w-full text-[13px] leading-[18px] text-muted">{sub}</p>
+      <p className="w-full text-[17px] leading-[22px] font-semibold text-text">{title}</p>
+      <p className="w-full text-[15px] leading-[20px] text-muted">{sub}</p>
     </div>
   );
 }
@@ -46,8 +48,8 @@ function RowText({ title, sub }: { title: string; sub: string }) {
 function Battery({ level }: { level: number }) {
   return (
     <div className="flex w-full items-center gap-[8px]">
-      <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">Battery</p>
-      <div className="relative h-[4px] min-w-px flex-1 overflow-clip rounded-[2px] bg-[#2a2a31]">
+      <p className="whitespace-nowrap text-[15px] leading-[20px] text-muted">Battery</p>
+      <div className="relative h-[4px] min-w-px flex-1 overflow-clip rounded-[2px] bg-[#3a3a3c]">
         <div className="absolute inset-y-0 left-0 rounded-[2px] bg-platinum" style={{ width: `${level}%` }} />
       </div>
       <p className="whitespace-nowrap text-[13px] leading-[18px] font-semibold text-text">{level}%</p>
@@ -63,7 +65,6 @@ export default function DeviceHub() {
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[32px] pb-[120px]">
       <div className="relative flex w-full flex-col items-center gap-[16px]">
         <div className="flex w-full flex-col items-center">
-          <TopInset />
           <NavHeader title="Connected apps & devices" />
         </div>
 
@@ -94,16 +95,17 @@ export default function DeviceHub() {
             label="Connected apps"
           />
           <div className={cardCls}>
-            <div className="flex w-full items-center gap-[14px]">
+            <Link href="/sheets" transitionTypes={["nav-forward"]} className="flex w-full items-center gap-[14px]">
               <IconTile>
                 <img src="/figma/icon-sheet.svg" alt="" width={26} height={26} />
               </IconTile>
               <RowText title="Google Sheets" sub="Training log 2026" />
               <Tag>Two-way</Tag>
-            </div>
+              <img src="/figma/icon-chev-20.svg" alt="" width={20} height={20} className="shrink-0" />
+            </Link>
             <div className="flex w-full items-center gap-[6px]">
               <img src="/figma/icon-sync-muted.svg" alt="" width={14} height={14} />
-              <p className="text-[13px] leading-[18px] text-muted">Synced 06:24, 3 workouts written back</p>
+              <p className="text-[15px] leading-[20px] text-muted">Synced 06:24, 3 workouts written back</p>
             </div>
             <div className="h-[0.5px] w-full bg-line" />
             <div className="flex w-full items-center gap-[14px]">
@@ -117,7 +119,7 @@ export default function DeviceHub() {
                 <button
                   type="button"
                   onClick={() => setDocsConnected(true)}
-                  className="flex h-[44px] shrink-0 items-center justify-center rounded-[22px] bg-[rgba(255,255,255,0.09)] px-[16px] text-[13px] leading-[18px] font-semibold text-text hover:bg-white/15"
+                  className="flex h-[44px] shrink-0 items-center justify-center rounded-full bg-fill-icon px-[16px] text-[13px] leading-[18px] font-semibold text-blue hover:opacity-90"
                 >
                   Connect
                 </button>
@@ -131,15 +133,15 @@ export default function DeviceHub() {
         <div className="flex w-full flex-col items-start px-[16px] pt-[16px]">
           <button
             type="button"
-            className="flex h-[56px] w-full items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] leading-[22px] font-semibold text-on-light hover:opacity-90"
+            className="flex h-[50px] w-full items-center justify-center gap-[8px] rounded-full bg-blue px-[22px] text-[17px] leading-[22px] font-semibold text-white hover:opacity-90"
           >
-            <img src="/figma/icon-plus.svg" alt="" width={18} height={18} />
+            <SymbolIcon src="/figma/icon-plus.svg" size={18} />
             Connect a device
           </button>
         </div>
         <div className="flex flex-col items-center gap-[8px] px-[32px]">
           <img src="/figma/icon-apple-health.svg" alt="" width={20.5} height={20.5} />
-          <p className="max-w-[329px] text-center text-[13px] leading-[18px] text-muted">
+          <p className="max-w-[329px] text-center text-[15px] leading-[20px] text-muted">
             Via Apple HealthKit. Works with Oura, Apple Watch, WHOOP, Garmin and TAG Heuer Connected.
           </p>
         </div>

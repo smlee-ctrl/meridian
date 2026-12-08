@@ -5,7 +5,7 @@ export default function OnboardingReadiness() {
   return (
     <OnboardingStep
       index={2}
-      accent="#c5f25b"
+      accent="#66d4cf"
       ring={{ src: "/figma/arc-ring-readiness.svg", width: 216.822, height: 218.4, left: -2.625, top: -4.2 }}
       metric="72"
       metricLabel="Train light"

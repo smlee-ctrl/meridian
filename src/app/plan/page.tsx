@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { TabBar } from "@/components/tab-bar";
-import { TopInset } from "@/components/ui";
+import { IconButton, LargeTitle } from "@/components/ui";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -32,17 +32,17 @@ const days: Day[] = [
 ];
 
 const tags: Record<TagKind, { icon: string; label: string; cls: string }> = {
-  done: { icon: "/figma/icon-check.svg", label: "Done", cls: "text-[#7ce3c4]" },
+  done: { icon: "/figma/icon-check.svg", label: "Done", cls: "text-[#30d158]" },
   rest: { icon: "/figma/icon-bed-14.svg", label: "Rest", cls: "text-platinum" },
   adapted: { icon: "/figma/icon-swap.svg", label: "Adapted", cls: "text-platinum" },
-  today: { icon: "/figma/icon-clock-indigo.svg", label: "Today", cls: "text-[#8c9bff]" },
+  today: { icon: "/figma/icon-clock-indigo.svg", label: "Today", cls: "text-[#0a84ff]" },
   planned: { icon: "/figma/icon-clock.svg", label: "Planned", cls: "text-platinum" },
 };
 
 const variantCls: Record<Variant, string> = {
-  default: "border-[0.5px] border-line bg-surface-1",
-  dashed: "border-[0.5px] border-dashed border-line",
-  today: "border-[0.5px] border-[rgba(216,216,222,0.45)] bg-surface-1",
+  default: "bg-surface-1",
+  dashed: "border border-dashed border-line-strong",
+  today: "bg-surface-1 shadow-[inset_0_0_0_1.5px_#0a84ff]",
 };
 
 function SessionCard({ d }: { d: Day }) {
@@ -54,14 +54,14 @@ function SessionCard({ d }: { d: Day }) {
         <img src={d.icon} alt="" width={18} height={18} />
       </div>
       <div className="flex min-w-px flex-1 flex-col items-start gap-[2px] text-left">
-        <p className="w-full text-[16px] leading-[22px] font-semibold text-text">{d.title}</p>
-        <p className="w-full text-[13px] leading-[18px] text-muted">{d.sub}</p>
+        <p className="w-full text-[17px] leading-[22px] font-semibold text-text">{d.title}</p>
+        <p className="w-full text-[15px] leading-[20px] text-muted">{d.sub}</p>
       </div>
     </div>
   );
 
   return (
-    <div className={`relative flex min-w-px flex-1 flex-col items-start gap-[10px] rounded-[20px] px-[16px] py-[14px] ${variantCls[d.variant]}`}>
+    <div className={`relative flex min-w-px flex-1 flex-col items-start gap-[10px] rounded-[26px] px-[16px] py-[14px] ${variantCls[d.variant]}`}>
       <div className="flex w-full items-center gap-[12px]">
         {d.href ? (
           <Link transitionTypes={d.href === "/plan/strength" ? ["sheet-up"] : ["nav-forward"]} href={d.href} className="min-w-px flex-1 hover:opacity-90">
@@ -103,16 +103,7 @@ export default function WeeklyPlan() {
   return (
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[16px] pb-[120px]">
       <div className="relative flex w-full flex-col items-center">
-        <TopInset />
-        <div className="flex w-full items-center justify-between px-[16px] pt-[10px]">
-          <div className="flex flex-col items-start gap-[4px] whitespace-nowrap">
-            <h1 className="font-display text-[34px] leading-[40px] text-text">This week</h1>
-            <p className="text-[13px] leading-[18px] text-muted">30 Nov – 6 Dec</p>
-          </div>
-          <Link transitionTypes={["nav-forward"]} href="/you" aria-label="Profile" className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon hover:bg-white/10">
-            <img src="/figma/icon-user.svg" alt="" width={20} height={20} />
-          </Link>
-        </div>
+        <LargeTitle title="This week" subtitle="30 Nov – 6 Dec" action={<IconButton icon="/figma/icon-user.svg" label="Profile" href="/you" transitionTypes={["nav-forward"]} />} />
       </div>
 
       <div className="relative flex w-full flex-col items-center gap-[10px]">
@@ -123,7 +114,7 @@ export default function WeeklyPlan() {
           <div key={d.dow} className="flex w-full items-start gap-[14px] px-[16px]">
             <div className="flex w-[40px] shrink-0 flex-col items-center whitespace-nowrap pt-[14px]">
               <p className="text-[13px] leading-[18px] font-medium text-muted">{d.dow}</p>
-              <p className="font-display text-[22px] leading-[28px] text-text">{d.date}</p>
+              <p className="font-display text-[17px] leading-[22px] text-text">{d.date}</p>
             </div>
             <SessionCard d={d} />
           </div>

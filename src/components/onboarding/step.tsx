@@ -28,7 +28,7 @@ export function OnboardingStep(p: OnboardingStepProps) {
       <div className="relative flex w-full flex-1 flex-col items-center gap-[28px] overflow-clip px-[16px] pt-[24px]">
         <ArcRing size={210} {...p.ring}>
           <p
-            className="font-display text-[34px] leading-[40px] text-text"
+            className="font-display text-[34px] leading-[41px] text-text"
           >
             {p.metric}
           </p>
@@ -40,23 +40,23 @@ export function OnboardingStep(p: OnboardingStepProps) {
           </p>
         </ArcRing>
         <div className="flex w-full flex-col items-start gap-[10px]">
-          <h1 className="font-display text-[34px] leading-[40px] text-text">{p.title}</h1>
-          <p className="w-full text-[16px] leading-[22px] text-muted">{p.body}</p>
+          <h1 className="font-display text-[34px] leading-[41px] text-text">{p.title}</h1>
+          <p className="w-full text-[17px] leading-[22px] text-muted">{p.body}</p>
         </div>
         <div className="flex w-full items-stretch gap-[12px]">
           {p.cards.map((c) => (
             <div
               key={c.label}
-              className="flex min-w-px flex-1 flex-col items-start gap-[10px] overflow-clip rounded-[22px] border-[0.5px] border-line-strong bg-chip p-[16px] backdrop-blur-[12px]"
+              className="flex min-w-px flex-1 flex-col items-start gap-[10px] overflow-clip rounded-[26px] bg-surface-1 p-[16px]"
             >
               <p className="whitespace-nowrap text-[13px] leading-[18px] font-medium text-muted">
                 {c.label}
               </p>
-              <p className="whitespace-nowrap font-display text-[22px] leading-[28px] text-text">
+              <p className="whitespace-nowrap font-display text-[17px] leading-[22px] text-text">
                 {c.value}
               </p>
               {c.caption && (
-                <p className="text-[13px] leading-[18px] text-muted">{c.caption}</p>
+                <p className="text-[15px] leading-[20px] text-muted">{c.caption}</p>
               )}
               {c.bars && (
                 <div className="flex items-end gap-[5px]">

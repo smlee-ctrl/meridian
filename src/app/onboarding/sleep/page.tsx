@@ -5,7 +5,7 @@ export default function OnboardingSleep() {
   return (
     <OnboardingStep
       index={1}
-      accent="#9d8cff"
+      accent="#7d7aff"
       ring={{ src: "/figma/arc-ring-sleep.svg", width: 218.4, height: 218.4, left: -4.2, top: -4.2 }}
       metric="6h 12m"
       metricLabel="Time asleep"

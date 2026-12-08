@@ -1,7 +1,7 @@
 import { Card, DetailsCard, Overline } from "@/components/card";
 import { LineChart, WeekBars } from "@/components/charts";
 import { TabBar } from "@/components/tab-bar";
-import { NavHeader, TopInset } from "@/components/ui";
+import { NavHeader } from "@/components/ui";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -11,7 +11,6 @@ export default function HeartRateDetail() {
   return (
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[20px] pb-[133px]">
       <div className="flex w-full flex-col items-center">
-        <TopInset />
         <NavHeader title="Heart rate" backHref="/today" />
       </div>
 
@@ -26,16 +25,16 @@ export default function HeartRateDetail() {
               <img src="/figma/ring-heart-detail.svg" alt="" width={228.482} height={232.96} className="absolute left-0 top-[-4.48px] max-w-none" />
               <div className="absolute left-[59px] top-[81px] flex w-[107px] flex-col items-center gap-[6px]">
                 <p className="whitespace-nowrap font-display text-text">
-                  <span className="text-[34px] leading-[40px]">54</span>
-                  <span className="text-[22px] leading-[28px] text-muted"> bpm</span>
+                  <span className="text-[34px] leading-[41px]">54</span>
+                  <span className="text-[17px] leading-[22px] text-muted"> bpm</span>
                 </p>
-                <p className="w-[107px] text-center text-[13px] leading-[18px] font-semibold text-[#e8c37a]">
+                <p className="w-[107px] text-center text-[13px] leading-[18px] font-semibold text-[#ffd60a]">
                   +5 vs usual
                 </p>
               </div>
             </div>
           </div>
-          <p className="w-full text-[13px] leading-[18px] text-muted">
+          <p className="w-full text-[15px] leading-[20px] text-muted">
             Resting HR is 5 bpm above usual, which is typical after an eastbound flight. It usually settles within 2 days. Keep today easy.
           </p>
         </Card>
@@ -55,7 +54,7 @@ export default function HeartRateDetail() {
             values={[64, 63, 62, 61, 60, 60, 59, 58, 57, 57, 56, 55, 55, 54, 53, 53, 52, 52, 51, 51, 52, 52, 53, 54, 55, 56, 57, 58, 59, 60]}
             min={48}
             max={66}
-            color="#ff7a66"
+            color="#ff375f"
             mark={18}
             markLabel="51 bpm at 04:10"
             labelBelow
@@ -74,7 +73,7 @@ export default function HeartRateDetail() {
 
         <Card className="gap-[16px] p-[20px]">
           <Overline>Last 7 days</Overline>
-          <WeekBars values={[49, 48, 50, 49, 51, 53, 54]} max={60} color="#ff7a66" todayLabel="54" />
+          <WeekBars values={[49, 48, 50, 49, 51, 53, 54]} max={60} color="#ff375f" todayLabel="54" />
         </Card>
       </div>
 

@@ -2,29 +2,31 @@
 
 /* Meridian design tokens (from Figma variables) */
 :root {
-  --m-bg: #0b0b0d;
-  --m-surface-1: #16161a;
-  --m-surface-2: #1d1d22;
-  --m-text: #f4f4f6;
-  --m-muted: #a3a3ad;
-  --m-dim: #70707a;
-  --m-platinum: #d8d8de;
-  --m-on-light: #0b0b0d;
-  --m-line: rgba(255, 255, 255, 0.07);
-  --m-line-strong: rgba(255, 255, 255, 0.12);
-  --m-fill-icon: rgba(255, 255, 255, 0.07);
-  --m-chip: rgba(255, 255, 255, 0.06);
-  --m-blue: #263ae0;
-  --m-periwinkle: #8b93ff;
-  /* One color per health area; blue stays reserved for Meridian's AI. */
-  --m-sleep: #9d8cff;
-  --m-heart: #ff7a66;
-  --m-readiness: #c5f25b;
-  --m-activity: #ff9f43;
-  --m-stress: #4ed6e0;
+  /* iOS dark-mode semantic colors (HIG: use system colors, not custom grays) */
+  --m-bg: #000000;              /* systemGroupedBackground */
+  --m-surface-1: #1c1c1e;       /* secondarySystemGroupedBackground */
+  --m-surface-2: #2c2c2e;       /* tertiarySystemGroupedBackground */
+  --m-text: #ffffff;            /* label */
+  --m-muted: #98989f;           /* secondaryLabel */
+  --m-dim: #6c6c70;             /* tertiaryLabel (opaque) */
+  --m-platinum: #ebebf5;
+  --m-on-light: #000000;
+  --m-line: rgba(84, 84, 88, 0.65);        /* separator */
+  --m-line-strong: rgba(84, 84, 88, 0.9);
+  --m-fill-icon: rgba(118, 118, 128, 0.24); /* tertiarySystemFill */
+  --m-chip: rgba(118, 118, 128, 0.18);
+  --m-blue: #0a84ff;            /* tint: systemBlue */
+  --m-periwinkle: #0a84ff;
+  /* Health areas use system colors, as Apple Health does */
+  --m-sleep: #7d7aff;           /* indigo */
+  --m-heart: #ff375f;           /* pink */
+  --m-readiness: #66d4cf;       /* mint */
+  --m-activity: #ff9f0a;        /* orange */
+  --m-stress: #64d2ff;          /* cyan */
   /* Status */
-  --m-good: #7ce3c4;
-  --m-warn: #e8c37a;
+  --m-good: #30d158;            /* green */
+  --m-warn: #ffd60a;            /* yellow */
+  --m-bad: #ff453a;             /* red */
 }
 
 @theme inline {
@@ -49,7 +51,8 @@
   --color-stress: var(--m-stress);
   --color-good: var(--m-good);
   --color-warn: var(--m-warn);
-  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --color-bad: var(--m-bad);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif;
 }
 
 html,
@@ -63,11 +66,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Headlines and big numbers: same family, heavier and tighter, tabular digits. */
+/* Large Title / emphasized numbers: SF Pro Display bold. SF applies its own optical tracking. */
 .font-display {
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
+}
+
+/* Liquid Glass-style material for floating controls (tab bar, toolbar buttons). */
+.glass {
+  background: rgba(40, 40, 44, 0.55);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Tintable SF Symbol stand-ins: render a mono SVG as a mask filled with currentColor. */
+.icon-mask {
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .no-scrollbar::-webkit-scrollbar {

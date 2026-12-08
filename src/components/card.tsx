@@ -14,7 +14,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`flex w-[calc(100%-32px)] flex-col items-start overflow-clip rounded-[24px] border-[0.5px] border-line bg-surface-1 ${className}`}
+      className={`flex w-[calc(100%-32px)] flex-col items-start overflow-clip rounded-[26px] bg-surface-1 ${className}`}
       style={style}
     >
       {children}
@@ -45,10 +45,10 @@ export function DetailsCard({ rows, title = "Details" }: { rows: DetailRow[]; ti
             key={r.label}
             className={`flex w-full items-center justify-between gap-[12px] py-[12px] ${i < rows.length - 1 ? "border-b-[0.5px] border-line" : ""}`}
           >
-            <p className="whitespace-nowrap text-[16px] leading-[22px] text-muted">{r.label}</p>
+            <p className="whitespace-nowrap text-[17px] leading-[22px] text-muted">{r.label}</p>
             <div className="flex items-center gap-[8px]">
               {r.dot && <img src={r.dot} alt="" width={8} height={8} />}
-              <p className="whitespace-nowrap text-[16px] leading-[22px] font-medium text-text">{r.value}</p>
+              <p className="whitespace-nowrap text-[17px] leading-[22px] font-medium text-text">{r.value}</p>
             </div>
           </div>
         ))}
@@ -61,7 +61,7 @@ export function LegendItem({ color, label, value }: { color: string; label: stri
   return (
     <div className="flex min-w-px flex-1 items-center gap-[8px]">
       <div className="size-[10px] shrink-0 rounded-[3px]" style={{ background: color }} />
-      <p className="min-w-px flex-1 text-[13px] leading-[18px] text-muted">{label}</p>
+      <p className="min-w-px flex-1 text-[15px] leading-[20px] text-muted">{label}</p>
       <p className="whitespace-nowrap text-[13px] leading-[18px] font-semibold text-text">{value}</p>
     </div>
   );

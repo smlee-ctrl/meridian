@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { NavType } from "@/components/screen-transition";
+import { SymbolIcon } from "@/components/symbol";
 
 type TabKey = "today" | "plan" | "insights";
 
-const tabs: { key: TabKey; label: string; href: string; icon: string; iconActive: string }[] = [
-  { key: "today", label: "Today", href: "/today", icon: "/figma/tab-home-dim.svg", iconActive: "/figma/tab-home.svg" },
-  { key: "plan", label: "Plan", href: "/plan", icon: "/figma/tab-plan.svg", iconActive: "/figma/tab-plan-active.svg" },
-  { key: "insights", label: "Insights", href: "/insights", icon: "/figma/tab-chart.svg", iconActive: "/figma/tab-chart-active.svg" },
+const tabs: { key: TabKey; label: string; href: string; icon: string }[] = [
+  { key: "today", label: "Today", href: "/today", icon: "/figma/tab-home.svg" },
+  { key: "plan", label: "Plan", href: "/plan", icon: "/figma/tab-plan-active.svg" },
+  { key: "insights", label: "Insights", href: "/insights", icon: "/figma/tab-chart-active.svg" },
 ];
 
 /** Slide toward the tapped tab; from a screen with no active tab, just push forward. */
@@ -17,57 +18,50 @@ function directionTo(target: number, active?: TabKey): NavType[] {
   return [target > from ? "tab-forward" : "tab-back"];
 }
 
-/** Floating tab pill + Ask Meridian button (Figma "Tab Bar"). */
+/**
+ * iOS tab bar (HIG, Liquid Glass): a floating glass capsule of tabs, with Ask Meridian
+ * as the separate trailing circular item, like the system Search tab. Tabs only
+ * navigate; the selected tab takes the app tint.
+ */
 export function TabBar({ active }: { active?: TabKey }) {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-[440px] flex-col"
-      style={{ viewTransitionName: "tab-bar" }}
+      aria-label="Tabs"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-[440px] items-end justify-center gap-[12px] px-[20px] pb-[max(env(safe-area-inset-bottom),20px)] pt-[24px]"
+      style={{ viewTransitionName: "tab-bar", background: "linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.7))" }}
     >
-      <div className="flex h-[88px] w-full items-center justify-center gap-[10px] bg-gradient-to-b from-[rgba(11,11,13,0)] via-[rgba(11,11,13,0.85)] via-55% to-bg pb-[20px] pt-[6px]">
-        <div className="flex items-start overflow-clip rounded-[31px] border-[0.5px] border-line-strong bg-[rgba(22,22,26,0.72)] p-[4px] shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-[12px]">
-          {tabs.map((t, i) => {
-            const on = t.key === active;
-            return (
-              <Link
-                key={t.key}
-                href={t.href}
-                transitionTypes={on ? undefined : directionTo(i, active)}
-                aria-current={on ? "page" : undefined}
-                className={`group relative flex h-[54px] w-[86px] flex-col items-center justify-center gap-[3px] rounded-[27px] ${
-                  on ? "" : "hover:bg-white/5"
-                }`}
-              >
-                {on && (
-                  <ViewTransition name="tab-indicator" share="tab-indicator" default="none">
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 rounded-[27px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.13)]"
-                    />
-                  </ViewTransition>
-                )}
-                <span className="relative flex flex-col items-center gap-[3px] transition-transform duration-150 ease-out group-active:scale-[0.92]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={on ? t.iconActive : t.icon} alt="" width={22} height={22} />
-                  <span className={`text-[13px] leading-[18px] ${on ? "font-semibold text-text" : "font-medium text-dim"}`}>
-                    {t.label}
-                  </span>
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-        <Link
-          href="/ask"
-          transitionTypes={["sheet-up"]}
-          aria-label="Ask Meridian"
-          className="flex size-[62px] shrink-0 items-center justify-center overflow-clip rounded-[31px] bg-blue shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-transform duration-150 ease-out active:scale-[0.92]"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/figma/logo-mark-24.svg" alt="" width={24} height={24} />
-        </Link>
+      <div className="glass pointer-events-auto flex flex-1 items-center rounded-full p-[4px]">
+        {tabs.map((t, i) => {
+          const on = t.key === active;
+          return (
+            <Link
+              key={t.key}
+              href={t.href}
+              transitionTypes={on ? undefined : directionTo(i, active)}
+              aria-current={on ? "page" : undefined}
+              className={`group relative flex h-[54px] min-w-px flex-1 flex-col items-center justify-center rounded-full ${on ? "text-blue" : "text-text"}`}
+            >
+              {on && (
+                <ViewTransition name="tab-indicator" share="tab-indicator" default="none">
+                  <span aria-hidden className="absolute inset-0 rounded-full bg-[rgba(118,118,128,0.32)]" />
+                </ViewTransition>
+              )}
+              <span className="relative flex flex-col items-center gap-[2px] transition-transform duration-150 ease-out group-active:scale-[0.92]">
+                <SymbolIcon src={t.icon} size={24} />
+                <span className="text-[12px] font-semibold leading-[14px]">{t.label}</span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
-      <div className="h-[max(env(safe-area-inset-bottom),0px)] w-full bg-bg" />
+      <Link
+        href="/ask"
+        transitionTypes={["sheet-up"]}
+        aria-label="Ask Meridian"
+        className="glass pointer-events-auto flex size-[62px] shrink-0 items-center justify-center rounded-full text-blue transition-transform duration-150 ease-out active:scale-[0.92]"
+      >
+        <SymbolIcon src="/figma/logo-mark-24.svg" size={24} />
+      </Link>
     </nav>
   );
 }

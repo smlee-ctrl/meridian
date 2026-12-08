@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Card, Overline } from "@/components/card";
 import { TabBar } from "@/components/tab-bar";
-import { NavHeader, TopInset } from "@/components/ui";
+import { NavHeader } from "@/components/ui";
+import { SymbolIcon } from "@/components/symbol";
 
-/* eslint-disable @next/next/no-img-element */
+ 
 
 const blocks = [
-  { zone: "Z1", name: "Warm-up", detail: "Under 120 bpm", time: "5:00", mins: 5, color: "#5e6f98" },
-  { zone: "Z2", name: "Steady run", detail: "130–142 bpm", time: "25:00", mins: 25, color: "#7ce3c4", focus: true },
-  { zone: "Z1", name: "Cool-down", detail: "Easy jog to walk", time: "5:00", mins: 5, color: "#5e6f98" },
+  { zone: "Z1", name: "Warm-up", detail: "Under 120 bpm", time: "5:00", mins: 5, color: "#636366" },
+  { zone: "Z2", name: "Steady run", detail: "130–142 bpm", time: "25:00", mins: 25, color: "#30d158", focus: true },
+  { zone: "Z1", name: "Cool-down", detail: "Easy jog to walk", time: "5:00", mins: 5, color: "#636366" },
 ];
 
 const zones = [
@@ -42,13 +43,12 @@ export default function Session() {
   return (
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[24px] pb-[120px]">
       <div className="relative flex w-full flex-col items-center">
-        <TopInset />
         <div className="flex w-full flex-col items-start gap-[17px]">
           <NavHeader title="Session" />
           <div className="flex w-full flex-col items-start gap-[12px] px-[16px]">
             <div className="flex w-full flex-col items-start gap-[8px]">
-              <h1 className="w-full font-display text-[34px] leading-[40px] text-text">Zone 2 run</h1>
-              <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">Thursday 07:00 at the hotel gym, 35 min easy aerobic</p>
+              <h1 className="w-full font-display text-[34px] leading-[41px] text-text">Zone 2 run</h1>
+              <p className="whitespace-nowrap text-[15px] leading-[20px] text-muted">Thursday 07:00 at the hotel gym, 35 min easy aerobic</p>
             </div>
           </div>
         </div>
@@ -57,20 +57,20 @@ export default function Session() {
       <div className="relative flex w-full flex-col items-center gap-[16px]">
         <Card className="gap-[8px] p-[20px]">
           <Overline>Purpose</Overline>
-          <p className="w-full text-[16px] leading-[22px] text-text">
+          <p className="w-full text-[17px] leading-[22px] text-text">
             Builds your aerobic base toward VO₂ max 47, without adding stress before a 09:00 board meeting.
           </p>
         </Card>
 
         <div
-          className="flex w-[calc(100%-32px)] flex-col items-start gap-[8px] overflow-clip rounded-[24px] border-[0.5px] border-line px-[20px] pb-[36px] pt-[20px]"
+          className="flex w-[calc(100%-32px)] flex-col items-start gap-[8px] overflow-clip rounded-[26px] bg-surface-1 px-[20px] pb-[36px] pt-[20px]"
           style={{
             background:
-              "#15172a",
+              "#0a1a33",
           }}
         >
-          <Overline className="text-[#8c9bff]">Readiness 72</Overline>
-          <p className="w-full text-[16px] leading-[22px] text-text">
+          <Overline className="text-[#0a84ff]">Readiness 72</Overline>
+          <p className="w-full text-[17px] leading-[22px] text-text">
             Recovery is still settling after your flight. A lighter version keeps the benefit.
           </p>
         </div>
@@ -91,16 +91,16 @@ export default function Session() {
                 <div key={i} className={`flex w-full items-center gap-[14px] py-[14px] ${i > 0 ? "border-t-[0.5px] border-line" : ""}`}>
                   <span
                     className={`flex h-[24px] items-center rounded-[12px] px-[9px] text-[13px] leading-[18px] font-medium ${
-                      b.focus ? "bg-[rgba(124,227,196,0.11)] text-[#7ce3c4]" : "bg-[rgba(255,255,255,0.08)] text-platinum"
+                      b.focus ? "bg-[rgba(48,209,88,0.11)] text-[#30d158]" : "bg-[rgba(255,255,255,0.08)] text-platinum"
                     }`}
                   >
                     {b.zone}
                   </span>
                   <div className="flex min-w-px flex-1 flex-col items-start gap-[2px] whitespace-nowrap">
-                    <p className="text-[16px] leading-[22px] font-semibold text-text">{b.name}</p>
-                    <p className="text-[13px] leading-[18px] text-muted">{b.detail}</p>
+                    <p className="text-[17px] leading-[22px] font-semibold text-text">{b.name}</p>
+                    <p className="text-[15px] leading-[20px] text-muted">{b.detail}</p>
                   </div>
-                  <p className="whitespace-nowrap text-[16px] leading-[22px] font-medium text-text">{b.time}</p>
+                  <p className="whitespace-nowrap text-[17px] leading-[22px] font-medium text-text">{b.time}</p>
                 </div>
               ))}
             </div>
@@ -115,7 +115,7 @@ export default function Session() {
                 <div
                   key={z.z}
                   className={`flex min-w-px flex-1 flex-col items-center gap-[2px] rounded-[12px] py-[10px] ${
-                    z.focus ? "border-[0.5px] border-[rgba(124,227,196,0.35)] bg-[rgba(124,227,196,0.11)] text-[#7ce3c4]" : "bg-[#1f1f24]"
+                    z.focus ? "border-[0.5px] border-[rgba(48,209,88,0.35)] bg-[rgba(48,209,88,0.11)] text-[#30d158]" : "bg-[#2c2c2e]"
                   }`}
                 >
                   <p className={`text-[13px] leading-[18px] font-semibold ${z.focus ? "" : "text-text"}`}>{z.z}</p>
@@ -124,7 +124,7 @@ export default function Session() {
               ))}
             </div>
           </div>
-          <p className="w-full text-[13px] leading-[18px] text-muted">
+          <p className="w-full text-[15px] leading-[20px] text-muted">
             Based on your max HR of 182 from Apple Watch. Your watch will buzz if you drift out of Zone 2.
           </p>
         </Card>
@@ -134,9 +134,9 @@ export default function Session() {
             type="button"
             onClick={() => setRunning((r) => !r)}
             disabled={done}
-            className="flex h-[56px] w-full items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] leading-[22px] font-semibold text-on-light hover:opacity-90 disabled:opacity-50"
+            className="flex h-[50px] w-full items-center justify-center gap-[8px] rounded-full bg-blue px-[22px] text-[17px] leading-[22px] font-semibold text-white hover:opacity-90 disabled:opacity-50"
           >
-            {!running && <img src="/figma/icon-play.svg" alt="" width={18} height={18} />}
+            {!running && <SymbolIcon src="/figma/icon-play.svg" size={18} />}
             {running ? `Pause ${fmt(elapsed)}` : elapsed > 0 ? "Resume" : "Start"}
           </button>
           <div className="flex w-full items-start gap-[10px]">
@@ -146,13 +146,13 @@ export default function Session() {
                 setRunning(false);
                 setDone(true);
               }}
-              className="flex h-[56px] min-w-px flex-1 items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] leading-[22px] font-semibold text-text hover:bg-white/15"
+              className="flex h-[50px] min-w-px flex-1 items-center justify-center rounded-full bg-fill-icon px-[22px] text-[17px] leading-[22px] font-semibold text-blue hover:opacity-90"
             >
               {done ? "Logged ✓" : "Log as done"}
             </button>
             <Link transitionTypes={["sheet-up"]}
               href="/ask"
-              className="flex h-[56px] min-w-px flex-1 items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] leading-[22px] font-semibold text-text hover:bg-white/15"
+              className="flex h-[50px] min-w-px flex-1 items-center justify-center rounded-full bg-fill-icon px-[22px] text-[17px] leading-[22px] font-semibold text-blue hover:opacity-90"
             >
               Adapt
             </Link>

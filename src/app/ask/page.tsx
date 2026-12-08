@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { NavHeader, Screen, TopInset } from "@/components/ui";
+import { Screen, SheetHeader } from "@/components/ui";
+import { SymbolIcon } from "@/components/symbol";
 
 type Msg = { from: "meridian" | "you"; text: string; sources?: string };
 
@@ -52,24 +53,21 @@ export default function AskMeridian() {
 
   return (
     <Screen className="gap-[8px] pb-[180px]">
-      <div className="sticky top-0 z-10 w-full bg-bg">
-        <TopInset />
-        <NavHeader title="Ask Meridian" backHref="/today" backTransition={["sheet-down"]} />
-      </div>
+      <SheetHeader title="Ask Meridian" closeHref="/today" />
 
       <div className="flex w-full flex-col items-start gap-[12px] px-[16px]">
         {messages.map((m, i) =>
           m.from === "meridian" ? (
             <div key={i} className="flex w-full items-start">
-              <div className="flex max-w-[305px] flex-col items-start gap-[8px] rounded-[20px] rounded-bl-[6px] border-[0.5px] border-line bg-surface-1 px-[14px] py-[12px]">
-                <p className="text-[16px] leading-[22px] text-text">{m.text}</p>
+              <div className="flex max-w-[305px] flex-col items-start gap-[8px] rounded-[20px] rounded-bl-[6px] bg-surface-2 px-[14px] py-[12px]">
+                <p className="text-[17px] leading-[22px] text-text">{m.text}</p>
                 {m.sources && <p className="text-[13px] leading-[18px] text-dim">{m.sources}</p>}
               </div>
             </div>
           ) : (
             <div key={i} className="flex w-full items-start justify-end">
-              <div className="max-w-[305px] rounded-[20px] rounded-br-[6px] bg-platinum px-[14px] py-[12px]">
-                <p className="text-[16px] leading-[22px] text-on-light">{m.text}</p>
+              <div className="max-w-[305px] rounded-[20px] rounded-br-[6px] bg-blue px-[14px] py-[12px]">
+                <p className="text-[17px] leading-[22px] text-white">{m.text}</p>
               </div>
             </div>
           ),
@@ -82,7 +80,7 @@ export default function AskMeridian() {
           e.preventDefault();
           send(draft);
         }}
-        className="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-[440px] flex-col items-start gap-[10px] bg-gradient-to-b from-[rgba(11,11,13,0)] to-bg to-[26%] px-[16px] pb-[max(env(safe-area-inset-bottom),34px)] pt-[24px]"
+        className="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-[440px] flex-col items-start gap-[10px] bg-gradient-to-b from-[rgba(0,0,0,0)] to-bg to-[26%] px-[16px] pb-[max(env(safe-area-inset-bottom),34px)] pt-[24px]"
       >
         <div className="no-scrollbar flex w-full items-start gap-[8px] overflow-x-auto">
           {suggestions.map((s) => (
@@ -90,27 +88,26 @@ export default function AskMeridian() {
               key={s}
               type="button"
               onClick={() => send(s)}
-              className="flex h-[36px] shrink-0 items-center rounded-[16px] border-[0.5px] border-line-strong bg-surface-1 px-[14px] text-[13px] leading-[18px] text-platinum transition-colors hover:bg-surface-2"
+              className="flex h-[36px] shrink-0 items-center rounded-full bg-chip px-[14px] text-[15px] leading-[20px] text-text transition-colors hover:bg-surface-2"
             >
               {s}
             </button>
           ))}
         </div>
-        <div className="flex w-full items-center gap-[8px] rounded-[26px] border-[0.5px] border-line-strong bg-surface-1 py-[4px] pl-[18px] pr-[4px]">
+        <div className="flex w-full items-center gap-[8px] glass rounded-full py-[4px] pl-[18px] pr-[4px]">
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ask about your data…"
             aria-label="Message"
-            className="min-w-px flex-1 bg-transparent text-[16px] leading-[22px] text-text outline-none placeholder:text-dim"
+            className="min-w-px flex-1 bg-transparent text-[17px] leading-[22px] text-text outline-none placeholder:text-dim"
           />
           <button
             type="submit"
             aria-label="Send"
-            className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-platinum transition-opacity hover:opacity-90"
+            className="flex size-[44px] shrink-0 items-center justify-center rounded-full bg-blue text-white transition-opacity hover:opacity-90"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/figma/icon-send.svg" alt="" width={18} height={18} />
+            <SymbolIcon src="/figma/icon-send.svg" size={18} />
           </button>
         </div>
       </form>

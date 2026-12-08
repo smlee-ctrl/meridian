@@ -2,16 +2,16 @@ import { Card, Overline } from "@/components/card";
 import { WeekBars } from "@/components/charts";
 import { DriverRow } from "@/components/driver";
 import { TabBar } from "@/components/tab-bar";
-import { NavHeader, TopInset } from "@/components/ui";
+import { NavHeader } from "@/components/ui";
 
 /* eslint-disable @next/next/no-img-element */
 
 const drivers = [
-  { label: "Sleep", sub: "6h 12m, 1h 08m short", points: "−6", color: "#f2917f", left: 12.5, width: 147 },
-  { label: "Body clock", sub: "7 hours behind after the flight", points: "−4", color: "#f2917f", left: 61.5, width: 98 },
-  { label: "Resting HR", sub: "54 bpm, 5 above usual", points: "−2", color: "#e8c37a", left: 110.5, width: 49 },
-  { label: "HRV", sub: "48 ms, steady", points: "+1", color: "#7ce3c4", left: 159.5, width: 24 },
-  { label: "Training load", sub: "Light yesterday", points: "+3", color: "#7ce3c4", left: 159.5, width: 73 },
+  { label: "Sleep", sub: "6h 12m, 1h 08m short", points: "−6", color: "#ff453a", left: 12.5, width: 147 },
+  { label: "Body clock", sub: "7 hours behind after the flight", points: "−4", color: "#ff453a", left: 61.5, width: 98 },
+  { label: "Resting HR", sub: "54 bpm, 5 above usual", points: "−2", color: "#ffd60a", left: 110.5, width: 49 },
+  { label: "HRV", sub: "48 ms, steady", points: "+1", color: "#30d158", left: 159.5, width: 24 },
+  { label: "Training load", sub: "Light yesterday", points: "+3", color: "#30d158", left: 159.5, width: 73 },
 ];
 
 /** Figma 2:1584 — Metric detail · Readiness. */
@@ -20,7 +20,6 @@ export default function ReadinessDetail() {
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[32px] pb-[133px]">
       <div className="flex w-full flex-col items-center gap-[20px]">
         <div className="flex w-full flex-col items-center">
-          <TopInset />
           <NavHeader title="Readiness" backHref="/today" />
         </div>
 
@@ -33,14 +32,14 @@ export default function ReadinessDetail() {
             <div className="relative size-[224px] shrink-0">
               <img src="/figma/ring-readiness-detail.svg" alt="" width={231.278} height={232.96} className="absolute left-[-2.8px] top-[-4.48px] max-w-none" />
               <div className="absolute left-[59px] top-[81px] flex w-[107px] flex-col items-center gap-[6px]">
-                <p className="whitespace-nowrap font-display text-[34px] leading-[40px] text-text">72</p>
-                <p className="w-[107px] text-center text-[13px] leading-[18px] font-semibold text-[#e8c37a]">
+                <p className="whitespace-nowrap font-display text-[34px] leading-[41px] text-text">72</p>
+                <p className="w-[107px] text-center text-[13px] leading-[18px] font-semibold text-[#ffd60a]">
                   −8 vs usual
                 </p>
               </div>
             </div>
           </div>
-          <p className="w-full text-[13px] leading-[18px] text-muted">
+          <p className="w-full text-[15px] leading-[20px] text-muted">
             Short sleep and a 7-hour body-clock shift are pulling you down. HRV is holding, so easy aerobic work is fine, but skip intervals today.
           </p>
         </Card>
@@ -62,7 +61,7 @@ export default function ReadinessDetail() {
 
         <Card className="gap-[16px] p-[20px]">
           <Overline>Last 7 days</Overline>
-          <WeekBars values={[80, 84, 78, 85, 79, 76, 72]} max={100} color="#c5f25b" todayLabel="72" />
+          <WeekBars values={[80, 84, 78, 85, 79, 76, 72]} max={100} color="#66d4cf" todayLabel="72" />
         </Card>
       </div>
 

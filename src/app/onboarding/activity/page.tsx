@@ -5,7 +5,7 @@ export default function OnboardingActivity() {
   return (
     <OnboardingStep
       index={3}
-      accent="#ff9f43"
+      accent="#ff9f0a"
       ring={{ src: "/figma/arc-ring-activity.svg", width: 214.206, height: 218.4, left: 0, top: -4.2 }}
       metric="38 min"
       metricLabel="Zone 2"

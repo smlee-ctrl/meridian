@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { TopInset } from "@/components/ui";
+import { IconButton, SheetHeader } from "@/components/ui";
+import { SymbolIcon } from "@/components/symbol";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -16,8 +17,8 @@ function ExerciseHead({ ex }: { ex: Exercise }) {
         <img src="/figma/icon-image-placeholder.svg" alt="" width={18} height={18} />
       </div>
       <div className="flex min-w-px flex-1 flex-col items-start gap-[2px]">
-        <p className="w-full text-[16px] leading-[22px] font-semibold text-text">{ex.name}</p>
-        <p className="w-full text-[13px] leading-[18px] text-muted">{ex.sub}</p>
+        <p className="w-full text-[17px] leading-[22px] font-semibold text-text">{ex.name}</p>
+        <p className="w-full text-[15px] leading-[20px] text-muted">{ex.sub}</p>
       </div>
       <button type="button" aria-label={`More for ${ex.name}`} className="shrink-0 rounded-full hover:bg-white/10">
         <img src="/figma/icon-more.svg" alt="" width={24} height={24} />
@@ -48,25 +49,17 @@ export default function StrengthWorkout() {
   ];
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col items-start bg-[#0b0b0d]">
-      <TopInset />
-      {/* Top bar */}
-      <div className="flex w-full items-center justify-between px-[16px] pb-[8px] pt-[6px]">
-        <Link transitionTypes={["sheet-down"]} href="/plan" aria-label="Close workout" className="flex size-[40px] shrink-0 items-center justify-center rounded-[20px] bg-[#1f1f24] hover:bg-[#2a2a31]">
-          <img src="/figma/icon-chev-down.svg" alt="" width={20} height={20} />
-        </Link>
-        <div className="flex flex-col items-center gap-[2px] text-center">
-          <p className="text-[16px] leading-[22px] font-semibold text-text">Full-body strength</p>
-          <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">Mon 30 Nov, 06:15</p>
-        </div>
-        <button type="button" aria-label="More" className="flex size-[40px] shrink-0 items-center justify-center rounded-[20px] bg-[#1f1f24] hover:bg-[#2a2a31]">
-          <img src="/figma/icon-more.svg" alt="" width={24} height={24} />
-        </button>
-      </div>
+    <div className="relative flex min-h-dvh w-full flex-col items-start bg-[#000000]">
+      <SheetHeader
+        title="Full-body strength"
+        subtitle="Mon 30 Nov, 06:15"
+        closeHref="/plan"
+        action={<IconButton icon="/figma/icon-more.svg" label="More" />}
+      />
 
       {/* Body */}
       <div className="flex w-full flex-col items-start gap-[12px] px-[16px] pb-[220px] pt-[8px]">
-        <div className="flex w-full flex-col items-start gap-[14px] rounded-[20px] border-[0.5px] border-line bg-[#16161a] px-[16px] pb-[16px] pt-[14px]">
+        <div className="flex w-full flex-col items-start gap-[14px] rounded-[26px] bg-[#1c1c1e] px-[16px] pb-[16px] pt-[14px]">
           <ExerciseHead ex={{ name: "Barbell bench press", sub: "3 sets of 8" }} />
           <div className="flex w-full flex-col items-start">
             <div className="flex h-[24px] w-full items-center whitespace-nowrap text-[13px] leading-[18px] font-medium text-dim">
@@ -79,9 +72,9 @@ export default function StrengthWorkout() {
               <div key={s.n} className="flex w-full flex-col">
                 <div className="h-[0.5px] w-full bg-[rgba(255,255,255,0.06)]" />
                 <div className="flex h-[40px] w-full items-center">
-                  <span className={`${cols.set} text-[16px] leading-[22px] font-semibold ${s.done ? "text-text" : "text-muted"}`}>{s.n}</span>
-                  <span className={`${cols.rest} text-[13px] leading-[18px] text-muted`}>{s.rest}</span>
-                  <span className={`${cols.reps} text-[16px] leading-[22px] font-semibold ${s.done ? "text-text" : "text-muted"}`}>{s.reps}</span>
+                  <span className={`${cols.set} text-[17px] leading-[22px] font-semibold ${s.done ? "text-text" : "text-muted"}`}>{s.n}</span>
+                  <span className={`${cols.rest} text-[15px] leading-[20px] text-muted`}>{s.rest}</span>
+                  <span className={`${cols.reps} text-[17px] leading-[22px] font-semibold ${s.done ? "text-text" : "text-muted"}`}>{s.reps}</span>
                   <div className="flex min-w-px flex-1 items-center justify-end">
                     {s.n === 3 && !accepted ? (
                       <button
@@ -95,7 +88,7 @@ export default function StrengthWorkout() {
                       </button>
                     ) : (
                       <div className="flex items-center gap-[8px]">
-                        <span className="text-[16px] leading-[22px] font-semibold text-text">{s.lb}</span>
+                        <span className="text-[17px] leading-[22px] font-semibold text-text">{s.lb}</span>
                         <img src="/figma/icon-check-16.svg" alt="" width={16} height={16} />
                       </div>
                     )}
@@ -104,23 +97,23 @@ export default function StrengthWorkout() {
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-[6px] rounded-[12px] bg-[rgba(124,227,196,0.11)] py-[5px] pl-[8px] pr-[10px]">
+          <div className="flex items-center gap-[6px] rounded-[12px] bg-[rgba(48,209,88,0.11)] py-[5px] pl-[8px] pr-[10px]">
             <img src="/figma/icon-waveform.svg" alt="" width={14} height={14} />
-            <p className="text-[13px] leading-[18px] font-medium text-[#7ce3c4]">
+            <p className="text-[13px] leading-[18px] font-medium text-[#30d158]">
               {accepted ? "Sets 1–3 logged by Apple Watch" : "Sets 1–2 detected by Apple Watch"}
             </p>
           </div>
         </div>
 
         {others.map((ex) => (
-          <div key={ex.name} className="flex w-full flex-col items-start rounded-[20px] border-[0.5px] border-line bg-[#16161a] px-[16px] py-[12px]">
+          <div key={ex.name} className="flex w-full flex-col items-start rounded-[26px] bg-[#1c1c1e] px-[16px] py-[12px]">
             <ExerciseHead ex={ex} />
           </div>
         ))}
       </div>
 
       {/* Bottom actions */}
-      <div className="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-[440px] flex-col items-center gap-[16px] bg-gradient-to-b from-[rgba(11,11,13,0)] via-[#0b0b0d] via-35% to-[#0b0b0d] px-[16px] pb-[max(env(safe-area-inset-bottom),42px)] pt-[24px]">
+      <div className="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-[440px] flex-col items-center gap-[16px] bg-gradient-to-b from-[rgba(0,0,0,0)] via-[#000000] via-35% to-[#000000] px-[16px] pb-[max(env(safe-area-inset-bottom),42px)] pt-[24px]">
         {suggesting && (
           <div className="flex w-full items-center gap-[12px] rounded-[20px] bg-blue py-[14px] pl-[16px] pr-[14px]">
             <img src="/figma/logo-mark-28.svg" alt="" width={28} height={28} />
@@ -132,7 +125,7 @@ export default function StrengthWorkout() {
               }}
               className="flex min-w-px flex-1 flex-col items-start gap-[2px] text-left text-white"
             >
-              <span className="w-full text-[16px] leading-[22px] font-semibold">Suggesting exercise…</span>
+              <span className="w-full text-[17px] leading-[22px] font-semibold">Suggesting exercise…</span>
               <span className="w-full text-[13px] leading-[18px] opacity-75">Something that works glutes and quads</span>
             </button>
             <Link transitionTypes={["sheet-up"]} href="/ask" aria-label="Edit request" className="flex size-[36px] shrink-0 items-center justify-center rounded-[18px] bg-[rgba(255,255,255,0.18)] hover:bg-[rgba(255,255,255,0.28)]">
@@ -144,9 +137,9 @@ export default function StrengthWorkout() {
           type="button"
           aria-label="Add exercise"
           onClick={() => setSuggesting(true)}
-          className="flex size-[56px] items-center justify-center rounded-[28px] bg-text hover:opacity-90"
+          className="flex size-[56px] items-center justify-center rounded-full bg-blue text-white hover:opacity-90"
         >
-          <img src="/figma/icon-plus-22.svg" alt="" width={22} height={22} />
+          <SymbolIcon src="/figma/icon-plus-22.svg" size={22} />
         </button>
       </div>
     </div>

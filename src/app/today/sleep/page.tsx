@@ -1,7 +1,7 @@
 import { Card, DetailsCard, LegendItem, Overline } from "@/components/card";
 import { StackedBar, WeekBars } from "@/components/charts";
 import { TabBar } from "@/components/tab-bar";
-import { NavHeader, TopInset } from "@/components/ui";
+import { NavHeader } from "@/components/ui";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -10,7 +10,6 @@ export default function SleepDetail() {
   return (
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[20px] pb-[133px]">
       <div className="flex w-full flex-col items-center">
-        <TopInset />
         <NavHeader title="Sleep" backHref="/today" />
       </div>
 
@@ -24,14 +23,14 @@ export default function SleepDetail() {
             <div className="relative size-[224px] shrink-0">
               <img src="/figma/ring-sleep-detail.svg" alt="" width={232.96} height={232.96} className="absolute left-[-4.48px] top-[-4.48px] max-w-none" />
               <div className="absolute left-[59.5px] top-[75px] flex flex-col items-center gap-[6px]">
-                <p className="whitespace-nowrap font-display text-[34px] leading-[40px] text-text">6h 12m</p>
-                <p className="w-[107px] text-[13px] leading-[18px] font-semibold text-[#e8c37a]">
+                <p className="whitespace-nowrap font-display text-[34px] leading-[41px] text-text">6h 12m</p>
+                <p className="w-[107px] text-[13px] leading-[18px] font-semibold text-[#ffd60a]">
                   85% of usual
                 </p>
               </div>
             </div>
           </div>
-          <p className="w-full text-[13px] leading-[18px] text-muted">
+          <p className="w-full text-[15px] leading-[20px] text-muted">
             The late flight cut deep sleep short. REM was close to normal, so focus will be fine, but keep training easy.
           </p>
         </Card>
@@ -49,20 +48,20 @@ export default function SleepDetail() {
           <Overline>Sleep stages</Overline>
           <StackedBar
             parts={[
-              { label: "Deep", minutes: 52, color: "#6e5bff" },
-              { label: "Light", minutes: 220, color: "#4a4380" },
-              { label: "REM", minutes: 78, color: "#c9beff" },
-              { label: "Awake", minutes: 22, color: "#ff7a66" },
+              { label: "Deep", minutes: 52, color: "#5e5ce6" },
+              { label: "Light", minutes: 220, color: "#3a3a7a" },
+              { label: "REM", minutes: 78, color: "#a5a3ff" },
+              { label: "Awake", minutes: 22, color: "#ff375f" },
             ]}
           />
           <div className="flex w-full flex-col items-start gap-[10px]">
             <div className="flex w-full items-start gap-[16px]">
-              <LegendItem color="#6e5bff" label="Deep" value="52m" />
-              <LegendItem color="#4a4380" label="Light" value="3h 40m" />
+              <LegendItem color="#5e5ce6" label="Deep" value="52m" />
+              <LegendItem color="#3a3a7a" label="Light" value="3h 40m" />
             </div>
             <div className="flex w-full items-start gap-[16px]">
-              <LegendItem color="#c9beff" label="REM" value="1h 18m" />
-              <LegendItem color="#ff7a66" label="Awake" value="22m" />
+              <LegendItem color="#a5a3ff" label="REM" value="1h 18m" />
+              <LegendItem color="#ff375f" label="Awake" value="22m" />
             </div>
           </div>
         </Card>
@@ -70,7 +69,7 @@ export default function SleepDetail() {
 
         <Card className="gap-[16px] p-[20px]">
           <Overline>Last 7 nights</Overline>
-          <WeekBars values={[7.4, 7.8, 7.1, 7.6, 7.3, 7.5, 6.2]} max={8} color="#9d8cff" todayLabel="6h 12m" />
+          <WeekBars values={[7.4, 7.8, 7.1, 7.6, 7.3, 7.5, 6.2]} max={8} color="#7d7aff" todayLabel="6h 12m" />
         </Card>
       </div>
 

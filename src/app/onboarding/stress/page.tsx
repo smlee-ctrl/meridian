@@ -5,7 +5,7 @@ export default function OnboardingStress() {
   return (
     <OnboardingStep
       index={4}
-      accent="#4ed6e0"
+      accent="#64d2ff"
       ring={{ src: "/figma/arc-ring-stress.svg", width: 214.195, height: 214.2, left: 0, top: -4.2 }}
       metric="Low"
       metricLabel="Stress today"
