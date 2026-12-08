@@ -1,5 +1,5 @@
-import { AxisLabels, Card, ChartImage, Overline } from "@/components/card";
-import { SevenDayBars } from "@/components/bars7";
+import { Card, Overline } from "@/components/card";
+import { WeekBars } from "@/components/charts";
 import { DriverRow } from "@/components/driver";
 import { TabBar } from "@/components/tab-bar";
 import { NavHeader, TopInset } from "@/components/ui";
@@ -59,25 +59,10 @@ export default function ReadinessDetail() {
           </div>
         </Card>
 
-        <Card className="gap-[16px] p-[20px]">
-          <div className="flex w-full items-start justify-between whitespace-nowrap text-muted">
-            <Overline>30-day baseline</Overline>
-          </div>
-          <div className="flex w-full flex-col items-start gap-[4px]">
-            <ChartImage src="/figma/chart-readiness-baseline.svg" width={321} height={113} />
-            <AxisLabels labels={["30 days ago", "Today"]} />
-          </div>
-        </Card>
 
         <Card className="gap-[16px] p-[20px]">
           <Overline>Last 7 days</Overline>
-          <SevenDayBars
-            heights={[60.9, 69.3, 63, 71.4, 63, 54.6, 46.2]}
-            accent="#c5f25b"
-            value="72"
-            valueLeft={299.36}
-            valueTop={27.8}
-          />
+          <WeekBars values={[80, 84, 78, 85, 79, 76, 72]} max={100} color="#c5f25b" todayLabel="72" />
         </Card>
       </div>
 

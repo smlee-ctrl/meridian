@@ -30,24 +30,7 @@ export function Overline({ children, className = "text-muted" }: { children: Rea
   );
 }
 
-/** An exported chart SVG that scales down with the card but never above its design size. */
-export function ChartImage({ src, width, height }: { src: string; width: number; height: number }) {
-  return (
-    <img src={src} alt="" width={width} height={height} className="block h-auto w-full max-w-none" style={{ aspectRatio: `${width} / ${height}` }} />
-  );
-}
 
-export function AxisLabels({ labels, highlightLast }: { labels: string[]; highlightLast?: boolean }) {
-  return (
-    <div className="flex w-full items-start justify-between whitespace-nowrap text-[13px] leading-[18px] text-dim">
-      {labels.map((l, i) => (
-        <span key={i} className={highlightLast && i === labels.length - 1 ? "text-text" : undefined}>
-          {l}
-        </span>
-      ))}
-    </div>
-  );
-}
 
 export type DetailRow = { label: string; value: string; dot?: string };
 

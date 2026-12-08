@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AxisLabels, Card, ChartImage, Overline } from "@/components/card";
+import { Card, Overline } from "@/components/card";
+import { LineChart } from "@/components/charts";
 import { TabBar } from "@/components/tab-bar";
 import { TopInset } from "@/components/ui";
 
@@ -65,27 +66,8 @@ export default function Insights() {
             <p className="font-display text-[34px] leading-[40px] text-text">49 ms</p>
             <p className="text-[13px] leading-[18px] text-muted">30-day average</p>
           </div>
-          <div className="flex w-full flex-col items-start gap-[10px]">
-            <div className="flex w-full flex-col items-start gap-[4px]">
-              <div className="relative w-full">
-                <ChartImage src="/figma/chart-hrv-range.svg" width={321} height={150.255} />
-                <div
-                  className="absolute top-[-14px] flex items-center gap-[6px] whitespace-nowrap rounded-[12px] border-[0.5px] border-line-strong bg-[#2a2a31] px-[10px] py-[6px]"
-                  style={{ left: `${(124.66 / 321) * 100}%` }}
-                >
-                  <p className="text-[13px] leading-[18px] font-semibold text-text">51 ms</p>
-                  <p className="text-[13px] leading-[18px] text-muted">In range on Tue 24 Nov</p>
-                </div>
-              </div>
-              <AxisLabels labels={["4 Nov", "Today"]} />
-            </div>
-            <div className="flex w-full items-center gap-[6px]">
-              <img src="/figma/icon-info-14.svg" alt="" width={14} height={14} className="shrink-0" />
-              <p className="min-w-px flex-1 text-[13px] leading-[18px] text-dim">
-                The shaded band is your usual range, 44–55 ms.
-              </p>
-            </div>
-          </div>
+          <LineChart values={[50, 49, 51, 52, 50, 48, 49, 51, 53, 52, 50, 39, 46, 49, 51, 52, 50, 49, 51, 50, 52, 53, 51, 50, 40, 45, 48, 50, 49, 48]} band={[44, 55]} min={34} max={58} height={120} color="#ff7a66" markLabel="48 ms" labels={["4 Nov", "Today"]} />
+          <p className="w-full text-[13px] leading-[18px] text-dim">Shaded: your usual range, 44–55 ms</p>
         </Card>
 
         <div className="flex w-full items-end justify-between whitespace-nowrap px-[20px] pb-[10px] pt-[28px] text-muted">

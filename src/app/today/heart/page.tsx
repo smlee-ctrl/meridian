@@ -1,12 +1,10 @@
-import { AxisLabels, Card, ChartImage, DetailsCard, Overline } from "@/components/card";
-import { SevenDayBars } from "@/components/bars7";
+import { Card, DetailsCard, Overline } from "@/components/card";
+import { LineChart, WeekBars } from "@/components/charts";
 import { TabBar } from "@/components/tab-bar";
 import { NavHeader, TopInset } from "@/components/ui";
 
 /* eslint-disable @next/next/no-img-element */
 
-const W = 321;
-const H = 109.277;
 
 /** Figma 2:1753 — Metric detail · Heart rate. */
 export default function HeartRateDetail() {
@@ -51,62 +49,32 @@ export default function HeartRateDetail() {
           ]}
         />
 
-        <Card className="gap-[16px] px-[20px] pb-[36px] pt-[20px]">
+        <Card className="gap-[16px] p-[20px]">
           <Overline>Overnight heart rate</Overline>
-          <div className="flex w-full flex-col items-start gap-[14px]">
-            <div className="flex w-full flex-col items-start gap-[6px]">
-              <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
-                <ChartImage src="/figma/chart-hr-overnight.svg" width={W} height={H} />
-                {[
-                  ["70", -8],
-                  ["60", 36.22],
-                  ["50", 80.43],
-                ].map(([v, top]) => (
-                  <span
-                    key={v}
-                    className="absolute whitespace-nowrap text-[13px] leading-[18px] font-medium text-dim"
-                    style={{ left: `${(308 / W) * 100}%`, top: `${((top as number) / H) * 100}%` }}
-                  >
-                    {v}
-                  </span>
-                ))}
-                <span
-                  className="absolute whitespace-nowrap text-[13px] leading-[18px] font-medium text-text"
-                  style={{ left: `${(202.15 / W) * 100}%`, top: `${(98.01 / H) * 100}%` }}
-                >
-                  51
-                </span>
-              </div>
-              <AxisLabels labels={["00:08", "02:00", "04:00", "06:20"]} />
-            </div>
-            <div className="flex w-full items-start justify-between whitespace-nowrap">
-              {[
-                ["Lowest", "51 bpm at 04:10", "items-start"],
-                ["Average", "56 bpm", "items-start"],
-                ["Highest", "64 bpm", "items-end"],
-              ].map(([l, v, align]) => (
-                <div key={l} className={`flex flex-col gap-[4px] ${align}`}>
-                  <p className="text-[13px] leading-[18px] font-medium text-dim">{l}</p>
-                  <p className="text-[13px] leading-[18px] font-semibold text-text">{v}</p>
-                </div>
-              ))}
-            </div>
+          <LineChart
+            values={[64, 63, 62, 61, 60, 60, 59, 58, 57, 57, 56, 55, 55, 54, 53, 53, 52, 52, 51, 51, 52, 52, 53, 54, 55, 56, 57, 58, 59, 60]}
+            min={48}
+            max={66}
+            color="#ff7a66"
+            mark={18}
+            markLabel="51 bpm at 04:10"
+            labelBelow
+            labels={["00:08", "06:20"]}
+          />
+          <div className="flex w-full gap-[24px] text-[13px] leading-[18px]">
+            <p className="text-dim">
+              Average <span className="font-semibold text-text">56 bpm</span>
+            </p>
+            <p className="text-dim">
+              Highest <span className="font-semibold text-text">64 bpm</span>
+            </p>
           </div>
         </Card>
 
-        <Card className="gap-[16px] p-[20px]">
-          <div className="flex w-full items-start justify-between whitespace-nowrap text-muted">
-            <Overline>30-day baseline</Overline>
-          </div>
-          <div className="flex w-full flex-col items-start gap-[4px]">
-            <ChartImage src="/figma/chart-hr-baseline.svg" width={321} height={113} />
-            <AxisLabels labels={["30 days ago", "Today"]} />
-          </div>
-        </Card>
 
         <Card className="gap-[16px] p-[20px]">
           <Overline>Last 7 days</Overline>
-          <SevenDayBars heights={[45, 40, 50, 45, 55, 65, 70]} accent="#ff7a66" value="54" valueLeft={298.86} valueTop={4} />
+          <WeekBars values={[49, 48, 50, 49, 51, 53, 54]} max={60} color="#ff7a66" todayLabel="54" />
         </Card>
       </div>
 
