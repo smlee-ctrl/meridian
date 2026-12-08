@@ -14,7 +14,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`flex w-[calc(100%-32px)] flex-col items-start overflow-clip rounded-[24px] border border-line bg-gradient-to-b from-[#18181d] to-[#141418] ${className}`}
+      className={`flex w-[calc(100%-32px)] flex-col items-start overflow-clip rounded-[24px] border-[0.5px] border-line bg-surface-1 ${className}`}
       style={style}
     >
       {children}
@@ -24,7 +24,7 @@ export function Card({
 
 export function Overline({ children, className = "text-muted" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`whitespace-nowrap text-[12px] font-medium leading-[16px] tracking-[1.68px] ${className}`}>
+    <p className={`whitespace-nowrap text-[13px] leading-[18px] font-medium ${className}`}>
       {children}
     </p>
   );
@@ -39,7 +39,7 @@ export function ChartImage({ src, width, height }: { src: string; width: number;
 
 export function AxisLabels({ labels, highlightLast }: { labels: string[]; highlightLast?: boolean }) {
   return (
-    <div className="flex w-full items-start justify-between whitespace-nowrap text-[11px] leading-[14px] tracking-[0.66px] text-dim">
+    <div className="flex w-full items-start justify-between whitespace-nowrap text-[13px] leading-[18px] text-dim">
       {labels.map((l, i) => (
         <span key={i} className={highlightLast && i === labels.length - 1 ? "text-text" : undefined}>
           {l}
@@ -51,8 +51,8 @@ export function AxisLabels({ labels, highlightLast }: { labels: string[]; highli
 
 export type DetailRow = { label: string; value: string; dot?: string };
 
-/** "DETAILS" card: label/value rows separated by hairlines. */
-export function DetailsCard({ rows, title = "DETAILS" }: { rows: DetailRow[]; title?: string }) {
+/** "Details" card: label/value rows separated by hairlines. */
+export function DetailsCard({ rows, title = "Details" }: { rows: DetailRow[]; title?: string }) {
   return (
     <Card className="gap-[6px] px-[20px] pb-[8px] pt-[20px]">
       <Overline className="text-dim">{title}</Overline>
@@ -60,12 +60,12 @@ export function DetailsCard({ rows, title = "DETAILS" }: { rows: DetailRow[]; ti
         {rows.map((r, i) => (
           <div
             key={r.label}
-            className={`flex w-full items-center justify-between gap-[12px] py-[12px] ${i < rows.length - 1 ? "border-b border-line" : ""}`}
+            className={`flex w-full items-center justify-between gap-[12px] py-[12px] ${i < rows.length - 1 ? "border-b-[0.5px] border-line" : ""}`}
           >
-            <p className="whitespace-nowrap text-[16px] leading-[24px] text-muted">{r.label}</p>
+            <p className="whitespace-nowrap text-[16px] leading-[22px] text-muted">{r.label}</p>
             <div className="flex items-center gap-[8px]">
               {r.dot && <img src={r.dot} alt="" width={8} height={8} />}
-              <p className="whitespace-nowrap text-[15px] font-medium leading-[20px] text-text">{r.value}</p>
+              <p className="whitespace-nowrap text-[16px] leading-[22px] font-medium text-text">{r.value}</p>
             </div>
           </div>
         ))}
@@ -79,7 +79,7 @@ export function LegendItem({ color, label, value }: { color: string; label: stri
     <div className="flex min-w-px flex-1 items-center gap-[8px]">
       <div className="size-[10px] shrink-0 rounded-[3px]" style={{ background: color }} />
       <p className="min-w-px flex-1 text-[13px] leading-[18px] text-muted">{label}</p>
-      <p className="whitespace-nowrap text-[13px] font-semibold leading-[18px] text-text">{value}</p>
+      <p className="whitespace-nowrap text-[13px] leading-[18px] font-semibold text-text">{value}</p>
     </div>
   );
 }

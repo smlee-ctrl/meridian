@@ -18,7 +18,7 @@ export default function Splash() {
         height="100%"
         cy="50%"
         ry="50%"
-        stops="rgba(38,58,224,0.45) 0%, rgba(38,58,224,0.08) 60%, rgba(38,58,224,0) 100%"
+        stops="rgba(38,58,224,0.22) 0%, rgba(38,58,224,0.08) 60%, rgba(38,58,224,0) 100%"
       />
       <TopInset />
       <button
@@ -29,7 +29,7 @@ export default function Splash() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/figma/logo-mark-88.svg" alt="" width={88} height={88} />
-        <p className="font-serif text-[34px] leading-[40px] tracking-[-0.17px] text-text">Meridian</p>
+        <p className="font-display text-[34px] leading-[40px] text-text">Meridian</p>
       </button>
       <BottomInset />
     </Screen>

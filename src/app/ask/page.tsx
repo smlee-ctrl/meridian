@@ -14,13 +14,13 @@ const initial: Msg[] = [
   {
     from: "meridian",
     text: "Mostly sleep: 6h 12m against your usual 7h 20m, with deep sleep down to 52 minutes after the flight. HRV is steady at 48 ms, which is why I still suggest training, just easy.",
-    sources: "Sources: Oura sleep 06:21 · Apple Watch HRV",
+    sources: "Sources: Oura sleep (06:21), Apple Watch HRV",
   },
   { from: "you", text: "Can I still do intervals today?" },
   {
     from: "meridian",
     text: "I'd skip them. With resting HR 2 bpm high and short deep sleep, hard intervals carry more risk than benefit today. An easy Zone 2 run keeps your VO₂ max progress on track.",
-    sources: "Sources: Oura · your 30-day baseline",
+    sources: "Sources: Oura, your 30-day baseline",
   },
 ];
 
@@ -61,15 +61,15 @@ export default function AskMeridian() {
         {messages.map((m, i) =>
           m.from === "meridian" ? (
             <div key={i} className="flex w-full items-start">
-              <div className="flex max-w-[305px] flex-col items-start gap-[8px] rounded-[20px] rounded-bl-[6px] border border-line bg-surface-1 px-[14px] py-[12px]">
-                <p className="text-[15px] leading-[22px] text-text">{m.text}</p>
-                {m.sources && <p className="text-[12px] leading-[16px] text-dim">{m.sources}</p>}
+              <div className="flex max-w-[305px] flex-col items-start gap-[8px] rounded-[20px] rounded-bl-[6px] border-[0.5px] border-line bg-surface-1 px-[14px] py-[12px]">
+                <p className="text-[16px] leading-[22px] text-text">{m.text}</p>
+                {m.sources && <p className="text-[13px] leading-[18px] text-dim">{m.sources}</p>}
               </div>
             </div>
           ) : (
             <div key={i} className="flex w-full items-start justify-end">
               <div className="max-w-[305px] rounded-[20px] rounded-br-[6px] bg-platinum px-[14px] py-[12px]">
-                <p className="text-[15px] leading-[22px] text-on-light">{m.text}</p>
+                <p className="text-[16px] leading-[22px] text-on-light">{m.text}</p>
               </div>
             </div>
           ),
@@ -90,19 +90,19 @@ export default function AskMeridian() {
               key={s}
               type="button"
               onClick={() => send(s)}
-              className="flex h-[36px] shrink-0 items-center rounded-[16px] border border-line-strong bg-surface-1 px-[14px] text-[13px] leading-[18px] text-platinum transition-colors hover:bg-surface-2"
+              className="flex h-[36px] shrink-0 items-center rounded-[16px] border-[0.5px] border-line-strong bg-surface-1 px-[14px] text-[13px] leading-[18px] text-platinum transition-colors hover:bg-surface-2"
             >
               {s}
             </button>
           ))}
         </div>
-        <div className="flex w-full items-center gap-[8px] rounded-[26px] border border-line-strong bg-surface-1 py-[4px] pl-[18px] pr-[4px]">
+        <div className="flex w-full items-center gap-[8px] rounded-[26px] border-[0.5px] border-line-strong bg-surface-1 py-[4px] pl-[18px] pr-[4px]">
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ask about your data…"
             aria-label="Message"
-            className="min-w-px flex-1 bg-transparent text-[15px] leading-[20px] text-text outline-none placeholder:text-dim"
+            className="min-w-px flex-1 bg-transparent text-[16px] leading-[22px] text-text outline-none placeholder:text-dim"
           />
           <button
             type="submit"

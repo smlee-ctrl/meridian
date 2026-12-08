@@ -8,7 +8,7 @@ export default function MeetMeridian() {
         height={460}
         cy="78.6%"
         ry="35.7%"
-        stops="rgba(38,58,224,0.42) 0%, rgba(38,58,224,0) 100%"
+        stops="rgba(38,58,224,0.22) 0%, rgba(38,58,224,0) 100%"
       />
       <TopInset />
       <div className="relative flex w-full flex-1 flex-col items-center gap-[28px] overflow-clip px-[16px] pt-[24px]">
@@ -31,8 +31,8 @@ export default function MeetMeridian() {
           />
         </div>
         <div className="flex w-full flex-col items-start gap-[10px]">
-          <h1 className="font-serif text-[40px] leading-[44px] text-text">Meet Meridian</h1>
-          <p className="w-full text-[16px] leading-[24px] text-muted">
+          <h1 className="font-display text-[34px] leading-[40px] text-text">Meet Meridian</h1>
+          <p className="w-full text-[16px] leading-[22px] text-muted">
             A coach for sleep, recovery and training, built on the devices you already wear.
           </p>
         </div>

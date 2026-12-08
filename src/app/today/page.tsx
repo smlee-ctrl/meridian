@@ -18,13 +18,13 @@ const week = [
 ];
 
 const contributors = [
-  { label: "Sleep", value: "6h 12m", icon: "/figma/icon-down.svg", state: "SHORT", color: "#e8c37a" },
-  { label: "HRV", value: "48 ms", icon: "/figma/icon-flat.svg", state: "STEADY", color: "#7ce3c4" },
-  { label: "Resting HR", value: "54", icon: "/figma/icon-up.svg", state: "HIGH", color: "#e8c37a" },
+  { label: "Sleep", value: "6h 12m", icon: "/figma/icon-down.svg", state: "Short", color: "#e8c37a" },
+  { label: "HRV", value: "48 ms", icon: "/figma/icon-flat.svg", state: "Steady", color: "#7ce3c4" },
+  { label: "Resting HR", value: "54", icon: "/figma/icon-up.svg", state: "High", color: "#e8c37a" },
 ];
 
-const cardBorder = "border border-line";
-const cardGradient = "bg-gradient-to-b from-[#18181d] to-[#141418]";
+const cardBorder = "border-[0.5px] border-line";
+const cardGradient = "bg-surface-1";
 
 /** Figma 2:2 — Today. */
 export default function Today() {
@@ -34,24 +34,14 @@ export default function Today() {
 
   return (
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[24px] pb-[109px]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-        style={{
-          background:
-            "radial-gradient(110% 62% at 50% -6%, rgba(38,58,224,0.62) 0%, rgba(22,32,140,0.32) 38%, rgba(11,11,13,0) 74%)",
-        }}
-      />
       <div className="relative flex w-full flex-col items-center gap-[16px]">
         <div className="flex w-full flex-col items-center">
           <TopInset />
           {/* Header */}
           <div className="flex w-full items-start justify-between px-[16px] pt-[10px]">
             <div className="flex flex-col items-start gap-[2px] whitespace-nowrap">
-              <p className="text-[12px] font-medium leading-[16px] tracking-[1.68px] text-muted">
-                THU 3 DEC · SINGAPORE
-              </p>
-              <h1 className="font-serif text-[28px] leading-[34px] text-text">Good morning, Min</h1>
+              <h1 className="font-display text-[34px] leading-[40px] text-text">Good morning, Min</h1>
+              <p className="text-[13px] leading-[18px] text-muted">Thursday 3 December in Singapore</p>
             </div>
             <Link transitionTypes={["nav-forward"]}
               href="/you"
@@ -74,7 +64,7 @@ export default function Today() {
                   day === i ? "bg-[rgba(255,255,255,0.08)]" : ""
                 }`}
               >
-                <span className={`text-[12px] font-medium leading-[16px] ${day === i ? "text-text" : "text-muted"}`}>
+                <span className={`text-[13px] leading-[18px] font-medium ${day === i ? "text-text" : "text-muted"}`}>
                   {w.d}
                 </span>
                 <img src={`/figma/dot-${w.dot}.svg`} alt="" width={7} height={7} />
@@ -84,15 +74,11 @@ export default function Today() {
 
           {/* Readiness hero */}
           <div
-            className={`flex w-[calc(100%-32px)] flex-col items-center gap-[7px] overflow-clip rounded-[24px] pt-[18px] ${cardBorder}`}
-            style={{
-              background:
-                "radial-gradient(90% 70% at 50% 0%, rgba(110,128,255,0.16) 0%, rgba(55,64,128,0.08) 35%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #17171c 0%, #121215 100%)",
-            }}
+            className={`flex w-[calc(100%-32px)] flex-col items-center gap-[7px] overflow-clip rounded-[24px] pt-[18px] ${cardBorder} bg-surface-1`}
           >
             <div className="flex w-full items-center justify-between pl-[20px] pr-[16px]">
-              <p className="whitespace-nowrap text-[12px] font-medium leading-[16px] tracking-[1.68px] text-dim">
-                READINESS · THU 3 DEC
+              <p className="whitespace-nowrap text-[13px] leading-[18px] font-medium text-dim">
+                Readiness
               </p>
               <Link transitionTypes={["nav-forward"]} href="/today/readiness" aria-label="About readiness">
                 <img src="/figma/icon-info.svg" alt="" width={20} height={20} />
@@ -109,24 +95,23 @@ export default function Today() {
                   <Link transitionTypes={["nav-forward"]} href="/today/sleep" className="relative size-[76px] shrink-0" aria-label="Sleep 85%">
                     <img src="/figma/ring-today-sleep.svg" alt="" width={81.92} height={81.92} className="absolute left-[-2.96px] top-[-2.96px] max-w-none" />
                     <span className="absolute left-[24px] top-[22px] flex h-[31px] items-center gap-px">
-                      <span className="font-serif text-[22px] leading-[28px] text-text">85</span>
-                      <span className="text-[11px] text-muted">%</span>
+                      <span className="font-display text-[22px] leading-[28px] text-text">85</span>
+                      <span className="text-[13px] leading-[18px] text-muted">%</span>
                     </span>
                   </Link>
                   {/* Readiness ring */}
                   <Link transitionTypes={["nav-forward"]} href="/today/readiness" className="relative flex h-[150px] w-[151px] shrink-0 items-start px-[41px] py-[43px]" aria-label="Readiness 72%">
                     <img src="/figma/ring-today-readiness.svg" alt="" width={153.835} height={154.96} className="absolute left-[-1.85px] top-[-2.98px] max-w-none" />
                     <span className="relative flex h-[68px] w-full items-start gap-px">
-                      <span className="w-[52px] text-center font-serif text-[60px] leading-[64px] tracking-[-1.2px] text-text">72</span>
-                      <span className="text-[20px] leading-[normal] text-muted">%</span>
+                      <span className="w-[52px] text-center font-display text-[34px] leading-[40px] text-text">72</span>
+                      <span className="text-[13px] leading-[18px] text-muted">%</span>
                     </span>
                   </Link>
                   {/* HRV / resting HR ring */}
                   <Link transitionTypes={["nav-forward"]} href="/today/heart" className="relative h-[76px] w-[83px] shrink-0" aria-label="Resting heart rate 54 bpm">
                     <img src="/figma/ring-today-hrv.svg" alt="" width={85.6837} height={88.36} className="absolute left-0 top-[-9.68px] max-w-none" />
                     <span className="absolute left-[23px] top-[19px] flex h-[33px] items-center gap-px">
-                      <span className="font-serif text-[22px] leading-[28px] text-text">54</span>
-                      <span className="text-[9px] text-muted">BPM</span>
+                      <span className="font-display text-[22px] leading-[28px] text-text">54</span>
                     </span>
                   </Link>
                 </div>
@@ -138,7 +123,7 @@ export default function Today() {
 
             <div className="flex items-center gap-[6px] pt-[14px]">
               <div className="size-[6px] rounded-[3px] bg-[rgba(255,255,255,0.22)]" />
-              <div className="h-[6px] w-[18px] rounded-[3px] bg-[#7ce3c4]" />
+              <div className="h-[6px] w-[18px] rounded-[3px] bg-readiness" />
               <div className="size-[6px] rounded-[3px] bg-[rgba(255,255,255,0.22)]" />
             </div>
 
@@ -148,17 +133,17 @@ export default function Today() {
               </p>
             </div>
 
-            <div className="flex w-full items-start border-t border-line">
+            <div className="flex w-full items-start border-t-[0.5px] border-line">
               {contributors.map((c, i) => (
                 <div
                   key={c.label}
-                  className={`flex min-w-px flex-1 flex-col items-center gap-[6px] px-[6px] pb-[16px] pt-[14px] ${i > 0 ? "border-l border-line" : ""}`}
+                  className={`flex min-w-px flex-1 flex-col items-center gap-[6px] px-[6px] pb-[16px] pt-[14px] ${i > 0 ? "border-l-[0.5px] border-line" : ""}`}
                 >
                   <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">{c.label}</p>
-                  <p className="whitespace-nowrap text-[17px] font-semibold leading-[22px] text-text">{c.value}</p>
+                  <p className="whitespace-nowrap text-[16px] leading-[22px] font-semibold text-text">{c.value}</p>
                   <div className="flex items-center gap-[3px]">
                     <img src={c.icon} alt="" width={14} height={14} />
-                    <span className="whitespace-nowrap text-[11px] font-medium leading-[14px] tracking-[0.66px]" style={{ color: c.color }}>
+                    <span className="whitespace-nowrap text-[13px] leading-[18px] font-medium" style={{ color: c.color }}>
                       {c.state}
                     </span>
                   </div>
@@ -169,7 +154,7 @@ export default function Today() {
 
           {/* Section label */}
           <div className="flex w-full items-end justify-between whitespace-nowrap px-[20px] pb-[10px] pt-[28px]">
-            <p className="text-[12px] font-medium leading-[16px] tracking-[1.68px] text-muted">TODAY&apos;S SESSION</p>
+            <p className="text-[13px] leading-[18px] font-medium text-muted">Today&apos;s session</p>
             <Link transitionTypes={["tab-forward"]} href="/plan" className="text-[13px] leading-[18px] text-platinum hover:text-text">
               Week ›
             </Link>
@@ -185,8 +170,8 @@ export default function Today() {
                 <img src="/figma/icon-run.svg" alt="" width={24} height={24} />
               </div>
               <div className="flex min-w-px flex-1 flex-col items-start gap-[3px] whitespace-nowrap">
-                <p className="text-[17px] font-semibold leading-[22px] text-text">Zone 2 run</p>
-                <p className="text-[13px] leading-[18px] text-muted">35 min · 07:00 · hotel gym</p>
+                <p className="text-[16px] leading-[22px] font-semibold text-text">Zone 2 run</p>
+                <p className="text-[13px] leading-[18px] text-muted">35 min at 07:00, hotel gym</p>
               </div>
               <img src="/figma/icon-chev-20.svg" alt="" width={20} height={20} />
             </div>
@@ -203,13 +188,13 @@ export default function Today() {
         <div className="flex w-full items-start gap-[10px] px-[16px]">
           <Link transitionTypes={["sheet-up"]}
             href="/ask"
-            className="flex h-[56px] min-w-px flex-1 items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] font-semibold leading-[20px] text-text hover:bg-white/15"
+            className="flex h-[56px] min-w-px flex-1 items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] leading-[22px] font-semibold text-text hover:bg-white/15"
           >
             Adapt
           </Link>
           <Link transitionTypes={["nav-forward"]}
             href="/session"
-            className="flex h-[56px] min-w-px flex-1 items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] font-semibold leading-[20px] text-on-light hover:opacity-90"
+            className="flex h-[56px] min-w-px flex-1 items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] leading-[22px] font-semibold text-on-light hover:opacity-90"
           >
             <img src="/figma/icon-play.svg" alt="" width={18} height={18} />
             Start
@@ -218,15 +203,15 @@ export default function Today() {
 
         {/* Workout detected */}
         {workout !== "dismissed" && (
-          <div className={`flex w-[calc(100%-32px)] flex-col items-start gap-[16px] overflow-clip rounded-[24px] border border-[rgba(124,227,196,0.25)] p-[20px] ${cardGradient}`}>
+          <div className={`flex w-[calc(100%-32px)] flex-col items-start gap-[16px] overflow-clip rounded-[24px] border-[0.5px] border-[rgba(124,227,196,0.25)] p-[20px] ${cardGradient}`}>
             <div className="flex w-full items-center justify-between">
-              <p className="whitespace-nowrap text-[12px] font-medium leading-[16px] tracking-[1.68px] text-[#7ce3c4]">
-                {workout === "confirmed" ? "WORKOUT ADDED" : "WORKOUT DETECTED"}
+              <p className="whitespace-nowrap text-[13px] leading-[18px] font-medium text-[#7ce3c4]">
+                {workout === "confirmed" ? "Workout added" : "Workout detected"}
               </p>
-              <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">Yesterday · 18:12</p>
+              <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">Yesterday, 18:12</p>
             </div>
             <div className="flex w-full flex-col items-start gap-[8px]">
-              <p className="w-full text-[17px] leading-[22px] text-text">Looks like a 46 min ride</p>
+              <p className="w-full text-[16px] leading-[22px] text-text">Looks like a 46 min ride</p>
               <p className="w-full text-[13px] leading-[18px] text-muted">
                 {workout === "confirmed"
                   ? "Added to your training load and your Training log 2026 sheet."
@@ -240,20 +225,20 @@ export default function Today() {
                 ["Zone 2", "Effort"],
               ].map(([v, l]) => (
                 <div key={l} className="flex flex-col items-start gap-[2px]">
-                  <p className="text-[17px] leading-[22px] text-text">{v}</p>
+                  <p className="text-[16px] leading-[22px] text-text">{v}</p>
                   <p className="text-[13px] leading-[18px] text-muted">{l}</p>
                 </div>
               ))}
             </div>
             {workout === "pending" && (
               <div className="flex items-center gap-[8px]">
-                <button type="button" onClick={() => setWorkout("confirmed")} className="flex h-[44px] items-center justify-center rounded-[22px] bg-text px-[16px] text-[14px] font-semibold leading-[18px] text-on-light hover:opacity-90">
+                <button type="button" onClick={() => setWorkout("confirmed")} className="flex h-[44px] items-center justify-center rounded-[22px] bg-text px-[16px] text-[13px] leading-[18px] font-semibold text-on-light hover:opacity-90">
                   Confirm
                 </button>
-                <Link transitionTypes={["nav-forward"]} href="/session" className="flex h-[44px] items-center justify-center rounded-[22px] bg-[rgba(255,255,255,0.09)] px-[16px] text-[14px] font-semibold leading-[18px] text-text hover:bg-white/15">
+                <Link transitionTypes={["nav-forward"]} href="/session" className="flex h-[44px] items-center justify-center rounded-[22px] bg-[rgba(255,255,255,0.09)] px-[16px] text-[13px] leading-[18px] font-semibold text-text hover:bg-white/15">
                   Edit
                 </Link>
-                <button type="button" onClick={() => setWorkout("dismissed")} className="flex h-[44px] items-center justify-center rounded-[22px] px-[16px] text-[14px] font-semibold leading-[18px] text-platinum hover:text-text">
+                <button type="button" onClick={() => setWorkout("dismissed")} className="flex h-[44px] items-center justify-center rounded-[22px] px-[16px] text-[13px] leading-[18px] font-semibold text-platinum hover:text-text">
                   Not a workout
                 </button>
               </div>
@@ -266,15 +251,15 @@ export default function Today() {
           className={`flex w-[calc(100%-32px)] flex-col items-start gap-[16px] overflow-clip rounded-[24px] px-[20px] pb-[28px] pt-[20px] ${cardBorder}`}
           style={{
             background:
-              "radial-gradient(120% 90% at 0% 0%, rgba(90,110,255,0.13) 0%, rgba(0,0,0,0) 60%), linear-gradient(180deg, #18181d 0%, #131317 100%)",
+              "#15172a",
           }}
         >
           <div className="flex w-full flex-col items-start gap-[10px]">
-            <p className="whitespace-nowrap text-[12px] font-medium leading-[16px] tracking-[1.68px] text-[#8c9bff]">
-              MERIDIAN NOTICED
+            <p className="whitespace-nowrap text-[13px] leading-[18px] font-medium text-[#8c9bff]">
+              Meridian noticed
             </p>
             <div className="flex w-full flex-col items-start gap-[8px]">
-              <p className="w-full text-[17px] leading-[22px] text-text">
+              <p className="w-full text-[16px] leading-[22px] text-text">
                 Friday&apos;s 06:30 intervals clash with breakfast at 07:00, and your body clock will still be about 7 hours behind.
               </p>
               <p className="w-full text-[13px] leading-[18px] text-muted">
@@ -286,7 +271,7 @@ export default function Today() {
             type="button"
             onClick={() => setMoved(true)}
             disabled={moved}
-            className="flex h-[44px] w-full items-center justify-center rounded-[22px] bg-text px-[16px] text-[14px] font-semibold leading-[18px] text-on-light hover:opacity-90 disabled:bg-[rgba(255,255,255,0.09)] disabled:text-[#7ce3c4]"
+            className="flex h-[44px] w-full items-center justify-center rounded-[22px] bg-text px-[16px] text-[13px] leading-[18px] font-semibold text-on-light hover:opacity-90 disabled:bg-[rgba(255,255,255,0.09)] disabled:text-[#7ce3c4]"
           >
             {moved ? "Moved to Saturday ✓" : "Move Friday's intervals to Saturday"}
           </button>
@@ -296,9 +281,9 @@ export default function Today() {
       {/* Sync status */}
       <Link transitionTypes={["nav-forward"]} href="/devices" className="relative flex h-[28px] items-center gap-[6px] hover:opacity-80">
         <img src="/figma/icon-oura.svg" alt="" width={24} height={24} />
-        <span className="whitespace-pre text-[12px] leading-[16px] text-dim">{"Oura · 06:21  ·"}</span>
+        <span className="whitespace-pre text-[13px] leading-[18px] text-dim">{"Oura synced 06:21,"}</span>
         <img src="/figma/icon-watch.svg" alt="" width={14} height={14} />
-        <span className="whitespace-nowrap text-[12px] leading-[16px] text-dim">Watch · live</span>
+        <span className="whitespace-nowrap text-[13px] leading-[18px] text-dim">Watch live</span>
       </Link>
 
       <TabBar active="today" />

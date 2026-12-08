@@ -30,20 +30,11 @@ const correlations: { cause: string; effect: string; confidence: string; tone: C
 export default function Insights() {
   return (
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[16px] pb-[120px]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[340px]"
-        style={{
-          background:
-            "radial-gradient(100% 60% at 50% -10%, rgba(38,58,224,0.34) 0%, rgba(25,35,119,0.17) 50%, rgba(11,11,13,0) 100%)",
-        }}
-      />
       <div className="relative flex w-full flex-col items-center">
         <TopInset />
         <div className="flex w-full items-center justify-between px-[16px] pt-[10px]">
           <div className="flex flex-col items-start gap-[4px] whitespace-nowrap">
-            <p className="text-[12px] font-medium leading-[16px] tracking-[1.68px] text-muted">ANALYTICS</p>
-            <h1 className="font-serif text-[34px] leading-[40px] tracking-[-0.17px] text-text">Insights</h1>
+            <h1 className="font-display text-[34px] leading-[40px] text-text">Insights</h1>
           </div>
           <Link transitionTypes={["nav-forward"]} href="/you" aria-label="Profile" className="flex size-[44px] shrink-0 items-center justify-center rounded-[22px] bg-fill-icon hover:bg-white/10">
             <img src="/figma/icon-user.svg" alt="" width={20} height={20} />
@@ -54,11 +45,11 @@ export default function Insights() {
       <nav aria-label="Metric" className="no-scrollbar relative flex w-full items-start gap-[8px] overflow-x-auto px-[16px] pt-[14px]">
         {chips.map((c) =>
           c.href ? (
-            <Link transitionTypes={["nav-forward"]} key={c.label} href={c.href} className="flex h-[36px] shrink-0 items-center rounded-[16px] border border-line-strong px-[14px] text-[13px] leading-[18px] text-muted hover:bg-white/5">
+            <Link transitionTypes={["nav-forward"]} key={c.label} href={c.href} className="flex h-[36px] shrink-0 items-center rounded-[16px] border-[0.5px] border-line-strong px-[14px] text-[13px] leading-[18px] text-muted hover:bg-white/5">
               {c.label}
             </Link>
           ) : (
-            <span key={c.label} aria-current="page" className="flex h-[36px] shrink-0 items-center rounded-[16px] border border-platinum bg-platinum px-[14px] text-[13px] leading-[18px] text-on-light">
+            <span key={c.label} aria-current="page" className="flex h-[36px] shrink-0 items-center rounded-[16px] border-[0.5px] border-platinum bg-platinum px-[14px] text-[13px] leading-[18px] text-on-light">
               {c.label}
             </span>
           ),
@@ -67,11 +58,11 @@ export default function Insights() {
 
       <div className="relative flex w-full flex-col items-center gap-[12px]">
         <Card className="gap-[16px] p-[20px]">
-          <p className="w-full text-[16px] leading-[24px] text-text">
+          <p className="w-full text-[16px] leading-[22px] text-text">
             HRV held inside your range, except two dips — both the day after a long-haul flight.
           </p>
           <div className="flex w-full items-baseline gap-[8px] whitespace-nowrap">
-            <p className="font-serif text-[40px] leading-[44px] text-text">49 ms</p>
+            <p className="font-display text-[34px] leading-[40px] text-text">49 ms</p>
             <p className="text-[13px] leading-[18px] text-muted">30-day average</p>
           </div>
           <div className="flex w-full flex-col items-start gap-[10px]">
@@ -79,35 +70,35 @@ export default function Insights() {
               <div className="relative w-full">
                 <ChartImage src="/figma/chart-hrv-range.svg" width={321} height={150.255} />
                 <div
-                  className="absolute top-[-14px] flex items-center gap-[6px] whitespace-nowrap rounded-[12px] border border-line-strong bg-[#2a2a31] px-[10px] py-[6px]"
+                  className="absolute top-[-14px] flex items-center gap-[6px] whitespace-nowrap rounded-[12px] border-[0.5px] border-line-strong bg-[#2a2a31] px-[10px] py-[6px]"
                   style={{ left: `${(124.66 / 321) * 100}%` }}
                 >
-                  <p className="text-[14px] font-semibold leading-[18px] text-text">51 ms</p>
-                  <p className="text-[12px] leading-[16px] text-muted">in range · Tue 24 Nov</p>
+                  <p className="text-[13px] leading-[18px] font-semibold text-text">51 ms</p>
+                  <p className="text-[13px] leading-[18px] text-muted">In range on Tue 24 Nov</p>
                 </div>
               </div>
               <AxisLabels labels={["4 Nov", "Today"]} />
             </div>
             <div className="flex w-full items-center gap-[6px]">
               <img src="/figma/icon-info-14.svg" alt="" width={14} height={14} className="shrink-0" />
-              <p className="min-w-px flex-1 text-[12px] leading-[16px] text-dim">
-                Hold and drag to scrub · shaded band is your personal range (44–55 ms)
+              <p className="min-w-px flex-1 text-[13px] leading-[18px] text-dim">
+                The shaded band is your usual range, 44–55 ms.
               </p>
             </div>
           </div>
         </Card>
 
         <div className="flex w-full items-end justify-between whitespace-nowrap px-[20px] pb-[10px] pt-[28px] text-muted">
-          <Overline>CORRELATIONS</Overline>
+          <Overline>Correlations</Overline>
           <p className="text-[13px] leading-[18px]">Patterns, not causes</p>
         </div>
 
         {correlations.map((c) => {
           const t = tagStyles[c.tone];
           return (
-            <Link transitionTypes={["sheet-up"]} key={c.cause} href="/ask" className="flex w-[calc(100%-32px)] flex-col items-start gap-[12px] rounded-[24px] border border-line bg-gradient-to-b from-[#18181d] to-[#141418] p-[20px] hover:border-line-strong">
+            <Link transitionTypes={["sheet-up"]} key={c.cause} href="/ask" className="flex w-[calc(100%-32px)] flex-col items-start gap-[12px] rounded-[24px] border-[0.5px] border-line bg-surface-1 p-[20px] hover:border-line-strong">
               <div className="flex w-full items-center gap-[8px]">
-                <p className="min-w-px flex-1 whitespace-pre-wrap text-[15px] font-medium leading-[21px] text-text">
+                <p className="min-w-px flex-1 whitespace-pre-wrap text-[16px] leading-[22px] font-medium text-text">
                   {c.cause}
                   <span className="text-muted">{"  →  "}</span>
                   {c.effect}
@@ -115,11 +106,9 @@ export default function Insights() {
                 <img src="/figma/icon-chev-20.svg" alt="" width={20} height={20} className="shrink-0" />
               </div>
               <div className="flex w-full items-center gap-[8px]">
-                <span className={`flex h-[24px] shrink-0 items-center gap-[5px] rounded-[12px] pl-[7px] pr-[10px] ${t.bg}`}>
-                  <img src={t.icon} alt="" width={14} height={14} />
-                  <span className={`whitespace-nowrap text-[12px] font-medium leading-[16px] ${t.text}`}>{c.confidence}</span>
-                </span>
-                <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">{c.n}</p>
+                <p className="whitespace-nowrap text-[13px] leading-[18px] text-muted">
+                  <span className={`font-medium ${t.text}`}>{c.confidence}</span>, {c.n}
+                </p>
               </div>
             </Link>
           );

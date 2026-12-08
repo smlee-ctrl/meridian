@@ -25,7 +25,7 @@ export function TabBar({ active }: { active?: TabKey }) {
       style={{ viewTransitionName: "tab-bar" }}
     >
       <div className="flex h-[88px] w-full items-center justify-center gap-[10px] bg-gradient-to-b from-[rgba(11,11,13,0)] via-[rgba(11,11,13,0.85)] via-55% to-bg pb-[20px] pt-[6px]">
-        <div className="flex items-start overflow-clip rounded-[31px] border border-line-strong bg-[rgba(22,22,26,0.72)] p-[4px] shadow-[0px_10px_30px_0px_rgba(0,0,0,0.45)] backdrop-blur-[12px]">
+        <div className="flex items-start overflow-clip rounded-[31px] border-[0.5px] border-line-strong bg-[rgba(22,22,26,0.72)] p-[4px] shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-[12px]">
           {tabs.map((t, i) => {
             const on = t.key === active;
             return (
@@ -42,14 +42,14 @@ export function TabBar({ active }: { active?: TabKey }) {
                   <ViewTransition name="tab-indicator" share="tab-indicator" default="none">
                     <span
                       aria-hidden
-                      className="absolute inset-0 rounded-[27px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.13)]"
+                      className="absolute inset-0 rounded-[27px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.13)]"
                     />
                   </ViewTransition>
                 )}
                 <span className="relative flex flex-col items-center gap-[3px] transition-transform duration-150 ease-out group-active:scale-[0.92]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={on ? t.iconActive : t.icon} alt="" width={22} height={22} />
-                  <span className={`text-[11px] leading-[normal] ${on ? "font-semibold text-text" : "font-medium text-dim"}`}>
+                  <span className={`text-[13px] leading-[18px] ${on ? "font-semibold text-text" : "font-medium text-dim"}`}>
                     {t.label}
                   </span>
                 </span>
@@ -61,11 +61,7 @@ export function TabBar({ active }: { active?: TabKey }) {
           href="/ask"
           transitionTypes={["sheet-up"]}
           aria-label="Ask Meridian"
-          className="flex size-[62px] shrink-0 items-center justify-center overflow-clip rounded-[31px] border border-[rgba(140,155,255,0.35)] shadow-[0px_10px_30px_0px_rgba(0,0,0,0.45)] backdrop-blur-[12px] transition-transform duration-150 ease-out active:scale-[0.92]"
-          style={{
-            background:
-              "radial-gradient(55.5% 55.5% at 50% 50%, rgba(38,58,224,0.55) 0%, rgba(38,58,224,0) 100%), rgba(22,22,26,0.72)",
-          }}
+          className="flex size-[62px] shrink-0 items-center justify-center overflow-clip rounded-[31px] bg-blue shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-transform duration-150 ease-out active:scale-[0.92]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/figma/logo-mark-24.svg" alt="" width={24} height={24} />

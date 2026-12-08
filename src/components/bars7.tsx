@@ -50,14 +50,14 @@ export function SevenDayBars({
       {labels.map((l, i) => (
         <span
           key={i}
-          className={`absolute whitespace-nowrap text-[11px] leading-[14px] ${i === labels.length - 1 ? "text-text" : "text-dim"}`}
+          className={`absolute whitespace-nowrap text-[13px] leading-[18px] ${i === labels.length - 1 ? "text-text" : "text-dim"}`}
           style={{ left: `${(l.left / W) * 100}%`, top: `${(98.15 / H) * 100}%` }}
         >
           {l.d}
         </span>
       ))}
       <span
-        className="absolute whitespace-nowrap text-[11px] font-semibold leading-[14px]"
+        className="absolute whitespace-nowrap text-[13px] leading-[18px] font-semibold"
         style={{ color: accent, left: `${(valueLeft / W) * 100}%`, top: `${(valueTop / H) * 100}%` }}
       >
         {value}

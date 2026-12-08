@@ -16,6 +16,15 @@
   --m-chip: rgba(255, 255, 255, 0.06);
   --m-blue: #263ae0;
   --m-periwinkle: #8b93ff;
+  /* One color per health area; blue stays reserved for Meridian's AI. */
+  --m-sleep: #9d8cff;
+  --m-heart: #ff7a66;
+  --m-readiness: #c5f25b;
+  --m-activity: #ff9f43;
+  --m-stress: #4ed6e0;
+  /* Status */
+  --m-good: #7ce3c4;
+  --m-warn: #e8c37a;
 }
 
 @theme inline {
@@ -33,8 +42,14 @@
   --color-chip: var(--m-chip);
   --color-blue: var(--m-blue);
   --color-periwinkle: var(--m-periwinkle);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --color-sleep: var(--m-sleep);
+  --color-heart: var(--m-heart);
+  --color-readiness: var(--m-readiness);
+  --color-activity: var(--m-activity);
+  --color-stress: var(--m-stress);
+  --color-good: var(--m-good);
+  --color-warn: var(--m-warn);
+  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
 html,
@@ -46,6 +61,13 @@ body {
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Headlines and big numbers: same family, heavier and tighter, tabular digits. */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
 }
 
 .no-scrollbar::-webkit-scrollbar {

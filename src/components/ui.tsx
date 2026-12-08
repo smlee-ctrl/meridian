@@ -88,7 +88,7 @@ export function NavHeader({
   return (
     <div className="flex h-[62px] w-full shrink-0 items-center gap-[12px] px-[16px] pt-[6px]">
       <BackButton href={backHref} transitionTypes={backTransition} />
-      <p className="min-w-px flex-1 text-center text-[16px] font-semibold leading-[20px] text-text">
+      <p className="min-w-px flex-1 text-center text-[16px] leading-[22px] font-semibold text-text">
         {title}
       </p>
       <div className="flex size-[44px] shrink-0 items-center justify-center">{action}</div>
@@ -111,7 +111,7 @@ export function PrimaryButton({
   type?: "button" | "submit";
   className?: string;
 }) {
-  const cls = `flex h-[56px] w-full shrink-0 items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] font-semibold leading-[20px] text-on-light transition-[opacity,scale] duration-150 ease-out hover:opacity-90 active:scale-[0.98] active:opacity-80 ${className}`;
+  const cls = `flex h-[56px] w-full shrink-0 items-center justify-center gap-[8px] rounded-[28px] bg-text px-[22px] text-[16px] leading-[22px] font-semibold text-on-light transition-[opacity,scale] duration-150 ease-out hover:opacity-90 active:scale-[0.98] active:opacity-80 ${className}`;
   if (href)
     return (
       <Link href={href} transitionTypes={transitionTypes} className={cls}>
@@ -127,7 +127,7 @@ export function PrimaryButton({
 
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="flex shrink-0 items-start overflow-clip rounded-[16px] border border-line-strong bg-chip px-[12px] py-[7px] text-[13px] leading-[18px] text-text">
+    <span className="flex shrink-0 items-start overflow-clip rounded-[16px] border-[0.5px] border-line-strong bg-chip px-[12px] py-[7px] text-[13px] leading-[18px] text-text">
       {children}
     </span>
   );

@@ -6,7 +6,7 @@ import { BottomInset, Glow, PrimaryButton, Screen, TopInset } from "@/components
 export default function SignIn() {
   return (
     <Screen>
-      <Glow height={460} cy="78.6%" ry="35.7%" stops="rgba(38,58,224,0.42) 0%, rgba(38,58,224,0) 100%" />
+      <Glow height={460} cy="78.6%" ry="35.7%" stops="rgba(38,58,224,0.22) 0%, rgba(38,58,224,0) 100%" />
       <TopInset />
       <div className="relative flex w-full flex-1 flex-col items-center gap-[28px] overflow-clip px-[16px] pt-[8px]">
         <ArcRing size={220} src="/figma/arc-ring-signin.svg" width={228.8} height={228.8} left={-4.4} top={-4.4}>
@@ -14,10 +14,10 @@ export default function SignIn() {
           <img src="/figma/logo-mark-56.svg" alt="" width={56} height={56} />
         </ArcRing>
         <div className="flex w-full flex-col items-center gap-[12px] text-center">
-          <h1 className="w-full font-serif text-[40px] leading-[44px] text-text">
+          <h1 className="w-full font-display text-[34px] leading-[40px] text-text">
             Train with what your body is telling you
           </h1>
-          <p className="w-full text-[16px] leading-[24px] text-muted">
+          <p className="w-full text-[16px] leading-[22px] text-muted">
             Create your account to sync your devices and get your first readiness score tomorrow
             morning.
           </p>
@@ -29,7 +29,7 @@ export default function SignIn() {
         </PrimaryButton>
         <Link transitionTypes={["nav-forward"]}
           href="/today"
-          className="flex h-[56px] w-full items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] font-semibold leading-[20px] text-text transition-colors hover:bg-white/15"
+          className="flex h-[56px] w-full items-center justify-center rounded-[28px] bg-[rgba(255,255,255,0.09)] px-[22px] text-[16px] leading-[22px] font-semibold text-text transition-colors hover:bg-white/15"
         >
           Continue with email
         </Link>

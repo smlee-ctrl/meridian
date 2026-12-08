@@ -14,25 +14,25 @@ export default function HeartRateDetail() {
     <div className="relative flex min-h-dvh w-full flex-col items-center gap-[20px] pb-[133px]">
       <div className="flex w-full flex-col items-center">
         <TopInset />
-        <NavHeader title="Heart rate · Thu 3 Dec" backHref="/today" />
+        <NavHeader title="Heart rate" backHref="/today" />
       </div>
 
       <div className="flex w-full flex-col items-center gap-[16px]">
         <Card className="items-center gap-[16px] p-[20px]">
           <div className="flex w-full flex-col items-center gap-[8px]">
             <div className="flex w-full items-center justify-between">
-              <Overline className="text-dim">RESTING HEART RATE</Overline>
+              <Overline className="text-dim">Resting heart rate</Overline>
               <img src="/figma/icon-info-18.svg" alt="" width={18} height={18} />
             </div>
             <div className="relative size-[224px] shrink-0">
               <img src="/figma/ring-heart-detail.svg" alt="" width={228.482} height={232.96} className="absolute left-0 top-[-4.48px] max-w-none" />
               <div className="absolute left-[59px] top-[81px] flex w-[107px] flex-col items-center gap-[6px]">
-                <p className="whitespace-nowrap font-serif text-text">
-                  <span className="text-[44px] leading-[44px]">54</span>
-                  <span className="text-[18px] leading-[44px] text-muted"> bpm</span>
+                <p className="whitespace-nowrap font-display text-text">
+                  <span className="text-[34px] leading-[40px]">54</span>
+                  <span className="text-[22px] leading-[28px] text-muted"> bpm</span>
                 </p>
-                <p className="w-[107px] text-center text-[10px] font-medium leading-[normal] tracking-[1.4px] text-[#e8c37a]">
-                  HIGH · +5
+                <p className="w-[107px] text-center text-[13px] leading-[18px] font-semibold text-[#e8c37a]">
+                  +5 vs usual
                 </p>
               </div>
             </div>
@@ -46,13 +46,13 @@ export default function HeartRateDetail() {
           rows={[
             { label: "Current value", value: "54 bpm", dot: "/figma/ellipse-amber.svg" },
             { label: "Usual (30 days)", value: "49 bpm" },
-            { label: "HRV", value: "48 ms · steady", dot: "/figma/ellipse-mint.svg" },
-            { label: "Last synced", value: "06:21 · Oura" },
+            { label: "HRV", value: "48 ms, steady", dot: "/figma/ellipse-mint.svg" },
+            { label: "Last synced", value: "Oura, 06:21" },
           ]}
         />
 
         <Card className="gap-[16px] px-[20px] pb-[36px] pt-[20px]">
-          <Overline>HEART RATE · OVERNIGHT</Overline>
+          <Overline>Overnight heart rate</Overline>
           <div className="flex w-full flex-col items-start gap-[14px]">
             <div className="flex w-full flex-col items-start gap-[6px]">
               <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
@@ -64,14 +64,14 @@ export default function HeartRateDetail() {
                 ].map(([v, top]) => (
                   <span
                     key={v}
-                    className="absolute whitespace-nowrap text-[10px] font-medium leading-[normal] text-dim"
+                    className="absolute whitespace-nowrap text-[13px] leading-[18px] font-medium text-dim"
                     style={{ left: `${(308 / W) * 100}%`, top: `${((top as number) / H) * 100}%` }}
                   >
                     {v}
                   </span>
                 ))}
                 <span
-                  className="absolute whitespace-nowrap text-[11px] font-medium leading-[14px] tracking-[0.66px] text-text"
+                  className="absolute whitespace-nowrap text-[13px] leading-[18px] font-medium text-text"
                   style={{ left: `${(202.15 / W) * 100}%`, top: `${(98.01 / H) * 100}%` }}
                 >
                   51
@@ -81,13 +81,13 @@ export default function HeartRateDetail() {
             </div>
             <div className="flex w-full items-start justify-between whitespace-nowrap">
               {[
-                ["Lowest", "51 bpm · 04:10", "items-start"],
+                ["Lowest", "51 bpm at 04:10", "items-start"],
                 ["Average", "56 bpm", "items-start"],
                 ["Highest", "64 bpm", "items-end"],
               ].map(([l, v, align]) => (
                 <div key={l} className={`flex flex-col gap-[4px] ${align}`}>
-                  <p className="text-[11px] font-medium leading-[14px] tracking-[0.66px] text-dim">{l}</p>
-                  <p className="text-[14px] font-semibold leading-[18px] text-text">{v}</p>
+                  <p className="text-[13px] leading-[18px] font-medium text-dim">{l}</p>
+                  <p className="text-[13px] leading-[18px] font-semibold text-text">{v}</p>
                 </div>
               ))}
             </div>
@@ -96,8 +96,7 @@ export default function HeartRateDetail() {
 
         <Card className="gap-[16px] p-[20px]">
           <div className="flex w-full items-start justify-between whitespace-nowrap text-muted">
-            <Overline>30-DAY BASELINE</Overline>
-            <p className="text-[13px] leading-[18px]">Shaded = your range</p>
+            <Overline>30-day baseline</Overline>
           </div>
           <div className="flex w-full flex-col items-start gap-[4px]">
             <ChartImage src="/figma/chart-hr-baseline.svg" width={321} height={113} />
@@ -106,8 +105,8 @@ export default function HeartRateDetail() {
         </Card>
 
         <Card className="gap-[16px] p-[20px]">
-          <Overline>RESTING HR · 7 DAYS</Overline>
-          <SevenDayBars heights={[45, 40, 50, 45, 55, 65, 70]} accent="#f2917f" value="54" valueLeft={298.86} valueTop={4} />
+          <Overline>Last 7 days</Overline>
+          <SevenDayBars heights={[45, 40, 50, 45, 55, 65, 70]} accent="#ff7a66" value="54" valueLeft={298.86} valueTop={4} />
         </Card>
       </div>
 
